@@ -367,8 +367,7 @@
                 </h1>
 
                 <p>
-                    Keep the products you love close and
-                    come back to them whenever you're ready.
+                    Keep the products you love close and come back to them whenever you're ready.
                 </p>
 
             </div>
@@ -629,33 +628,72 @@
                     </div>
 
 
-                    <div class="toolbar-right">
+                    
+<div class="toolbar-right">
 
-                        <label for="sortWishlist">
-                            Sort by
-                        </label>
+    <label for="sortDropdownToggle">
+        Sort by
+    </label>
 
-                        <select id="sortWishlist">
+    <div class="sort-dropdown" id="sortDropdown">
 
-                            <option value="default">
-                                Recently Added
-                            </option>
+        <button
+            type="button"
+            class="sort-dropdown-toggle"
+            id="sortDropdownToggle"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="sortDropdownMenu"
+        >
+            <span id="sortSelectedText">Recently Added</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
 
-                            <option value="price-low">
-                                Price: Low to High
-                            </option>
+        <div
+            class="sort-dropdown-menu"
+            id="sortDropdownMenu"
+            hidden
+        >
 
-                            <option value="price-high">
-                                Price: High to Low
-                            </option>
+            <button type="button" class="sort-option active"
+                data-value="default" aria-pressed="true">
+                Recently Added
+            </button>
 
-                            <option value="name">
-                                Name
-                            </option>
+            <button type="button" class="sort-option"
+                data-value="price-low" aria-pressed="false">
+                Price: Low to High
+            </button>
 
-                        </select>
+            <button type="button" class="sort-option"
+                data-value="price-high" aria-pressed="false">
+                Price: High to Low
+            </button>
 
-                    </div>
+            <button type="button" class="sort-option"
+                data-value="name" aria-pressed="false">
+                Name
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Retained for the existing JavaScript sorting logic -->
+    <select
+        id="sortWishlist"
+        class="sort-native-select"
+        tabindex="-1"
+        aria-hidden="true"
+    >
+        <option value="default">Recently Added</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="name">Name</option>
+    </select>
+
+</div>
+
 
                 </div>
 
@@ -1022,13 +1060,14 @@
      WISHLIST JS
 ========================================================= -->
 
+
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-document.addEventListener("DOMContentLoaded", function(){
-
+    "use strict";
 
     /* =====================================================
-       ELEMENTS
+       1. ELEMENTS
     ===================================================== */
 
     const wishlistGrid =
@@ -1049,8 +1088,8 @@ document.addEventListener("DOMContentLoaded", function(){
     const cartCount =
         document.getElementById("cartCount");
 
-    const sortWishlist =
-        document.getElementById("sortWishlist");
+    const searchInput =
+        document.getElementById("searchInput");
 
     const removeAllBtn =
         document.getElementById("removeAllBtn");
@@ -1058,12 +1097,33 @@ document.addEventListener("DOMContentLoaded", function(){
     const shareWishlistBtn =
         document.getElementById("shareWishlistBtn");
 
-    const searchInput =
-        document.getElementById("searchInput");
+    /* ORIGINAL SORT SELECT */
+
+    const sortWishlist =
+        document.getElementById("sortWishlist");
+
+    /* CUSTOM SORT DROPDOWN */
+
+    const sortDropdown =
+        document.getElementById("sortDropdown");
+
+    const sortDropdownToggle =
+        document.getElementById("sortDropdownToggle");
+
+    const sortDropdownMenu =
+        document.getElementById("sortDropdownMenu");
+
+    const sortSelectedText =
+        document.getElementById("sortSelectedText");
+
+    const sortOptions =
+        sortDropdown
+            ? sortDropdown.querySelectorAll(".sort-option")
+            : [];
 
 
     /* =====================================================
-       STORAGE
+       2. STORAGE
     ===================================================== */
 
     const WISHLIST_KEY = "ozzoWishlist";
@@ -1072,99 +1132,98 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       SAMPLE PRODUCTS
+       3. SAMPLE PRODUCTS
        Used when no wishlist exists yet.
     ===================================================== */
 
     const sampleWishlist = [
 
         {
-            id:"wish-fashion-01",
-            name:"Classic Oversized Shirt",
-            category:"fashion",
-            categoryLabel:"WOMEN'S FASHION",
-            price:29.99,
-            mrp:39.99,
-            rating:4.8,
-            reviews:124,
-            image:"../women shirt.jpg"
+            id: "wish-fashion-01",
+            name: "Classic Oversized Shirt",
+            category: "fashion",
+            categoryLabel: "WOMEN'S FASHION",
+            price: 29.99,
+            mrp: 39.99,
+            rating: 4.8,
+            reviews: 124,
+            image: "../women shirt.jpg"
         },
 
         {
-            id:"wish-fashion-02",
-            name:"Urban Hoodie",
-            category:"fashion",
-            categoryLabel:"MEN'S FASHION",
-            price:39.99,
-            mrp:49.99,
-            rating:4.7,
-            reviews:98,
-            image:"../hoddie.jpg"
+            id: "wish-fashion-02",
+            name: "Urban Hoodie",
+            category: "fashion",
+            categoryLabel: "MEN'S FASHION",
+            price: 39.99,
+            mrp: 49.99,
+            rating: 4.7,
+            reviews: 98,
+            image: "../hoddie.jpg"
         },
 
         {
-            id:"wish-book-01",
-            name:"Atomic Habits",
-            category:"books",
-            categoryLabel:"BOOKS",
-            price:16.99,
-            mrp:21.99,
-            rating:4.9,
-            reviews:203,
-            image:"../book.jpg"
+            id: "wish-book-01",
+            name: "Atomic Habits",
+            category: "books",
+            categoryLabel: "BOOKS",
+            price: 16.99,
+            mrp: 21.99,
+            rating: 4.9,
+            reviews: 203,
+            image: "../book.jpg"
         },
 
         {
-            id:"wish-stationery-01",
-            name:"Premium Gel Pen Set",
-            category:"stationery",
-            categoryLabel:"WRITING",
-            price:149,
-            mrp:199,
-            rating:4.8,
-            reviews:149,
-            image:"../pens.jpg"
+            id: "wish-stationery-01",
+            name: "Premium Gel Pen Set",
+            category: "stationery",
+            categoryLabel: "WRITING",
+            price: 149,
+            mrp: 199,
+            rating: 4.8,
+            reviews: 149,
+            image: "../pens.jpg"
         },
 
         {
-            id:"wish-pads-01",
-            name:"Whisper Ultra No Gap No Leaks XL",
-            category:"pads",
-            categoryLabel:"WHISPER · XL",
-            price:215,
-            mrp:249,
-            rating:4.8,
-            reviews:748,
-            image:"../pads.jpg"
+            id: "wish-pads-01",
+            name: "Whisper Ultra No Gap No Leaks XL",
+            category: "pads",
+            categoryLabel: "WHISPER · XL",
+            price: 215,
+            mrp: 249,
+            rating: 4.8,
+            reviews: 748,
+            image: "../pads.jpg"
         }
 
     ];
 
 
     /* =====================================================
-       GET WISHLIST
+       4. GET WISHLIST
     ===================================================== */
 
-    function getWishlist(){
+    function getWishlist() {
 
-        try{
+        try {
 
-            const saved =
-                JSON.parse(
-                    localStorage.getItem(WISHLIST_KEY)
-                );
+            const saved = JSON.parse(
+                localStorage.getItem(WISHLIST_KEY)
+            );
 
-            if(
+            if (
                 Array.isArray(saved) &&
                 saved.length
-            ){
+            ) {
 
                 return saved;
 
             }
 
         }
-        catch(error){
+        catch (error) {
 
             console.warn(
                 "Wishlist data could not be read.",
@@ -1173,8 +1232,8 @@ document.addEventListener("DOMContentLoaded", function(){
 
         }
 
-        return sampleWishlist.map(function(item){
-            return {...item};
+        return sampleWishlist.map(function (item) {
+            return { ...item };
         });
 
     }
@@ -1186,38 +1245,51 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       SAVE
+       5. SAVE WISHLIST
     ===================================================== */
 
-    function saveWishlist(){
+    function saveWishlist() {
 
-        localStorage.setItem(
-            WISHLIST_KEY,
-            JSON.stringify(wishlist)
-        );
+        try {
+
+            localStorage.setItem(
+                WISHLIST_KEY,
+                JSON.stringify(wishlist)
+            );
+
+        }
+        catch (error) {
+
+            console.error(
+                "Could not save wishlist.",
+                error
+            );
+
+            showToast("Unable to save wishlist");
+
+        }
 
     }
 
 
     /* =====================================================
-       CART
+       6. CART FUNCTIONS
     ===================================================== */
 
-    function getCart(){
+    function getCart() {
 
-        try{
+        try {
 
-            const saved =
-                JSON.parse(
-                    localStorage.getItem(CART_KEY)
-                );
+            const saved = JSON.parse(
+                localStorage.getItem(CART_KEY)
+            );
 
-            if(Array.isArray(saved)){
+            if (Array.isArray(saved)) {
                 return saved;
             }
 
         }
-        catch(error){
+        catch (error) {
 
             console.warn(
                 "Cart data could not be read.",
@@ -1231,22 +1303,36 @@ document.addEventListener("DOMContentLoaded", function(){
     }
 
 
-    function saveCart(cart){
+    function saveCart(cart) {
 
-        localStorage.setItem(
-            CART_KEY,
-            JSON.stringify(cart)
-        );
+        try {
+
+            localStorage.setItem(
+                CART_KEY,
+                JSON.stringify(cart)
+            );
+
+        }
+        catch (error) {
+
+            console.error(
+                "Could not save cart.",
+                error
+            );
+
+            showToast("Unable to update cart");
+
+        }
 
     }
 
 
-    function getCartCount(){
+    function getCartCount() {
 
         const cart = getCart();
 
         return cart.reduce(
-            function(total,item){
+            function (total, item) {
 
                 const quantity =
                     Number(item.quantity) || 1;
@@ -1260,53 +1346,57 @@ document.addEventListener("DOMContentLoaded", function(){
     }
 
 
-    function updateCartCount(){
+    function updateCartCount() {
 
-        cartCount.textContent =
-            getCartCount();
+        if (cartCount) {
+
+            cartCount.textContent =
+                getCartCount();
+
+        }
 
     }
 
 
     /* =====================================================
-       ADD TO CART
+       7. ADD TO CART
     ===================================================== */
 
-    function addToCart(product){
+    function addToCart(product) {
 
         const cart = getCart();
 
-        const existing =
-            cart.find(
-                function(item){
-                    return item.id === product.id;
-                }
-            );
+        const existing = cart.find(
+            function (item) {
+                return item.id === product.id;
+            }
+        );
 
 
-        if(existing){
+        if (existing) {
 
             existing.quantity =
                 (Number(existing.quantity) || 1) + 1;
 
         }
-        else{
+
+        else {
 
             cart.push({
 
-                id:product.id,
+                id: product.id,
 
-                name:product.name,
+                name: product.name,
 
-                price:product.price,
+                price: product.price,
 
-                mrp:product.mrp,
+                mrp: product.mrp,
 
-                image:product.image,
+                image: product.image,
 
-                category:product.category,
+                category: product.category,
 
-                quantity:1
+                quantity: 1
 
             });
 
@@ -1325,17 +1415,16 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       REMOVE ITEM
+       8. REMOVE ITEM
     ===================================================== */
 
-    function removeItem(id){
+    function removeItem(id) {
 
-        wishlist =
-            wishlist.filter(
-                function(item){
-                    return item.id !== id;
-                }
-            );
+        wishlist = wishlist.filter(
+            function (item) {
+                return item.id !== id;
+            }
+        );
 
         saveWishlist();
 
@@ -1349,71 +1438,65 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       REMOVE ALL
+       9. REMOVE ALL
     ===================================================== */
 
-    removeAllBtn.addEventListener(
-        "click",
-        function(){
+    if (removeAllBtn) {
 
-            if(!wishlist.length){
-                return;
-            }
+        removeAllBtn.addEventListener(
+            "click",
+            function () {
 
+                if (!wishlist.length) {
+                    return;
+                }
 
-            const confirmed =
-                window.confirm(
+                const confirmed = window.confirm(
                     "Remove all items from your wishlist?"
                 );
 
+                if (!confirmed) {
+                    return;
+                }
 
-            if(!confirmed){
-                return;
+                wishlist = [];
+
+                saveWishlist();
+
+                renderWishlist();
+
+                showToast(
+                    "Wishlist cleared"
+                );
+
             }
+        );
 
-
-            wishlist = [];
-
-            saveWishlist();
-
-            renderWishlist();
-
-            showToast(
-                "Wishlist cleared"
-            );
-
-        }
-    );
+    }
 
 
     /* =====================================================
-       FILTER
+       10. CATEGORY FILTER
     ===================================================== */
 
     document
         .querySelectorAll(".list-option")
-        .forEach(function(button){
+        .forEach(function (button) {
 
             button.addEventListener(
                 "click",
-                function(){
+                function () {
 
                     document
-                        .querySelectorAll(
-                            ".list-option"
-                        )
-                        .forEach(function(btn){
+                        .querySelectorAll(".list-option")
+                        .forEach(function (btn) {
 
-                            btn.classList.remove(
-                                "active"
-                            );
+                            btn.classList.remove("active");
 
                         });
 
 
-                    this.classList.add(
-                        "active"
-                    );
+                    this.classList.add("active");
 
 
                     currentFilter =
@@ -1429,138 +1512,358 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       SORT
+       11. CUSTOM RESPONSIVE SORT DROPDOWN
     ===================================================== */
 
-    sortWishlist.addEventListener(
-        "change",
-        function(){
+    function closeSortDropdown() {
 
-            renderWishlist();
+        if (!sortDropdownMenu || !sortDropdownToggle) {
+            return;
+        }
+
+        sortDropdownMenu.hidden = true;
+
+        sortDropdownToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+
+    /* OPEN / CLOSE DROPDOWN */
+
+    if (
+        sortDropdown &&
+        sortDropdownToggle &&
+        sortDropdownMenu &&
+        sortWishlist &&
+        sortSelectedText
+    ) {
+
+        sortDropdownToggle.addEventListener(
+            "click",
+            function (event) {
+
+                event.stopPropagation();
+
+                const shouldOpen =
+                    sortDropdownMenu.hidden;
+
+                sortDropdownMenu.hidden =
+                    !shouldOpen;
+
+                sortDropdownToggle.setAttribute(
+                    "aria-expanded",
+                    String(shouldOpen)
+                );
+
+            }
+        );
+
+
+        /* SELECT SORT OPTION */
+
+        sortOptions.forEach(function (option) {
+
+            option.addEventListener(
+                "click",
+                function () {
+
+                    const selectedValue =
+                        this.dataset.value;
+
+                    const selectedLabel =
+                        this.textContent.trim();
+
+
+                    /* Update original select */
+
+                    sortWishlist.value =
+                        selectedValue;
+
+
+                    /* Update visible text */
+
+                    sortSelectedText.textContent =
+                        selectedLabel;
+
+
+                    /* Update active option */
+
+                    sortOptions.forEach(function (item) {
+
+                        const isSelected =
+                            item.dataset.value === selectedValue;
+
+                        item.classList.toggle(
+                            "active",
+                            isSelected
+                        );
+
+                        item.setAttribute(
+                            "aria-pressed",
+                            String(isSelected)
+                        );
+
+                    });
+
+
+                    /* Trigger original sorting */
+
+                    sortWishlist.dispatchEvent(
+                        new Event(
+                            "change",
+                            { bubbles: true }
+                        )
+                    );
+
+
+                    closeSortDropdown();
+
+                    sortDropdownToggle.focus();
+
+                }
+            );
+
+        });
+
+
+        /* CLOSE WHEN CLICKING OUTSIDE */
+
+        document.addEventListener(
+            "click",
+            function (event) {
+
+                if (
+                    !sortDropdown.contains(event.target)
+                ) {
+
+                    closeSortDropdown();
+
+                }
+
+            }
+        );
+
+
+        /* CLOSE WITH ESCAPE KEY */
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (
+                    event.key === "Escape" &&
+                    !sortDropdownMenu.hidden
+                ) {
+
+                    closeSortDropdown();
+
+                    sortDropdownToggle.focus();
+
+                }
+
+            }
+        );
+
+
+        /* INITIAL SELECTED OPTION */
+
+        const initialOption = Array.from(
+            sortOptions
+        ).find(function (option) {
+
+            return option.dataset.value === sortWishlist.value;
+
+        });
+
+
+        if (initialOption) {
+
+            sortSelectedText.textContent =
+                initialOption.textContent.trim();
+
+            sortOptions.forEach(function (option) {
+
+                const isSelected =
+                    option.dataset.value === sortWishlist.value;
+
+                option.classList.toggle(
+                    "active",
+                    isSelected
+                );
+
+                option.setAttribute(
+                    "aria-pressed",
+                    String(isSelected)
+                );
+
+            });
 
         }
-    );
+
+    }
 
 
     /* =====================================================
-       SEARCH
+       12. ORIGINAL SORTING FUNCTIONALITY
     ===================================================== */
 
-    searchInput.addEventListener(
-        "input",
-        function(){
+    if (sortWishlist) {
 
-            renderWishlist();
+        sortWishlist.addEventListener(
+            "change",
+            function () {
 
-        }
-    );
+                renderWishlist();
+
+            }
+        );
+
+    }
 
 
     /* =====================================================
-       RENDER WISHLIST
+       13. SEARCH
     ===================================================== */
 
-    function renderWishlist(){
+    if (searchInput) {
+
+        searchInput.addEventListener(
+            "input",
+            function () {
+
+                renderWishlist();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       14. RENDER WISHLIST
+    ===================================================== */
+
+    function renderWishlist() {
+
+        if (!wishlistGrid) {
+            return;
+        }
 
         wishlistGrid.innerHTML = "";
 
 
-        const searchValue =
-            searchInput.value
-                .toLowerCase()
-                .trim();
+        const searchValue = searchInput
+            ? searchInput.value.toLowerCase().trim()
+            : "";
 
 
-        let filtered =
-            wishlist.filter(
-                function(item){
+        let filtered = wishlist.filter(
+            function (item) {
 
-                    const matchesCategory =
-                        currentFilter === "all" ||
-                        item.category === currentFilter;
+                const matchesCategory =
+                    currentFilter === "all" ||
+                    item.category === currentFilter;
 
-                    const matchesSearch =
-                        item.name
-                            .toLowerCase()
-                            .includes(searchValue);
+                const matchesSearch =
+                    String(item.name || "")
+                        .toLowerCase()
+                        .includes(searchValue);
 
 
-                    return (
-                        matchesCategory &&
-                        matchesSearch
+                return (
+                    matchesCategory &&
+                    matchesSearch
+                );
+
+            }
+        );
+
+
+        /* SORT PRODUCTS */
+
+        const sort = sortWishlist
+            ? sortWishlist.value
+            : "default";
+
+
+        if (sort === "price-low") {
+
+            filtered.sort(
+                function (a, b) {
+                    return Number(a.price) - Number(b.price);
+                }
+            );
+
+        }
+
+        else if (sort === "price-high") {
+
+            filtered.sort(
+                function (a, b) {
+                    return Number(b.price) - Number(a.price);
+                }
+            );
+
+        }
+
+        else if (sort === "name") {
+
+            filtered.sort(
+                function (a, b) {
+
+                    return String(a.name || "").localeCompare(
+                        String(b.name || "")
                     );
 
                 }
             );
 
-
-        /* SORT */
-
-        const sort =
-            sortWishlist.value;
-
-
-        if(sort === "price-low"){
-
-            filtered.sort(
-                function(a,b){
-                    return a.price - b.price;
-                }
-            );
-
-        }
-
-        else if(sort === "price-high"){
-
-            filtered.sort(
-                function(a,b){
-                    return b.price - a.price;
-                }
-            );
-
-        }
-
-        else if(sort === "name"){
-
-            filtered.sort(
-                function(a,b){
-
-                    return a.name.localeCompare(
-                        b.name
-                    );
-
-                }
-            );
-
         }
 
 
-        /* COUNTS */
+        /* UPDATE COUNTS */
 
         const total =
             wishlist.length;
 
 
-        wishlistItemCount.textContent =
-            total +
-            (
-                total === 1
-                    ? " item"
-                    : " items"
-            );
+        if (wishlistItemCount) {
+
+            wishlistItemCount.textContent =
+                total +
+                (
+                    total === 1
+                        ? " item"
+                        : " items"
+                );
+
+        }
 
 
-        toolbarCount.textContent =
-            filtered.length +
-            (
-                filtered.length === 1
-                    ? " item"
-                    : " items"
-            );
+        if (toolbarCount) {
+
+            toolbarCount.textContent =
+                filtered.length +
+                (
+                    filtered.length === 1
+                        ? " item"
+                        : " items"
+                );
+
+        }
 
 
-        headerWishlistCount.textContent =
-            total;
+        /* Header count is optional */
+
+        if (headerWishlistCount) {
+
+            headerWishlistCount.textContent =
+                total;
+
+        }
 
 
         updateSidebarCounts();
@@ -1568,13 +1871,17 @@ document.addEventListener("DOMContentLoaded", function(){
 
         /* EMPTY STATE */
 
-        if(filtered.length === 0){
+        if (filtered.length === 0) {
 
             wishlistGrid.style.display =
                 "none";
 
-            wishlistEmpty.style.display =
-                "flex";
+            if (wishlistEmpty) {
+
+                wishlistEmpty.style.display =
+                    "flex";
+
+            }
 
             return;
 
@@ -1584,14 +1891,19 @@ document.addEventListener("DOMContentLoaded", function(){
         wishlistGrid.style.display =
             "grid";
 
-        wishlistEmpty.style.display =
-            "none";
+
+        if (wishlistEmpty) {
+
+            wishlistEmpty.style.display =
+                "none";
+
+        }
 
 
-        /* PRODUCTS */
+        /* DISPLAY PRODUCTS */
 
         filtered.forEach(
-            function(product){
+            function (product) {
 
                 wishlistGrid.appendChild(
                     createWishlistCard(product)
@@ -1604,10 +1916,10 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       CREATE PRODUCT CARD
+       15. CREATE PRODUCT CARD
     ===================================================== */
 
-    function createWishlistCard(product){
+    function createWishlistCard(product) {
 
         const card =
             document.createElement("article");
@@ -1617,13 +1929,23 @@ document.addEventListener("DOMContentLoaded", function(){
             "wishlist-product";
 
 
+        const price =
+            Number(product.price) || 0;
+
+        const mrp =
+            Number(product.mrp) || 0;
+
+        const rating =
+            Number(product.rating) || 0;
+
+        const reviews =
+            Number(product.reviews) || 0;
+
+
         const discount =
-            product.mrp > product.price
+            mrp > price
                 ? Math.round(
-                    (
-                        (product.mrp - product.price) /
-                        product.mrp
-                    ) * 100
+                    ((mrp - price) / mrp) * 100
                 )
                 : 0;
 
@@ -1663,7 +1985,7 @@ document.addEventListener("DOMContentLoaded", function(){
             <div class="wishlist-product-details">
 
                 <span class="product-category">
-                    ${product.categoryLabel}
+                    ${product.categoryLabel || ""}
                 </span>
 
                 <h3>
@@ -1674,11 +1996,11 @@ document.addEventListener("DOMContentLoaded", function(){
                 <div class="product-rating">
 
                     <span>
-                        ${"★".repeat(Math.round(product.rating))}
+                        ${"★".repeat(Math.max(0, Math.min(5, Math.round(rating))))}
                     </span>
 
                     <small>
-                        ${product.rating} (${product.reviews})
+                        ${rating} (${reviews})
                     </small>
 
                 </div>
@@ -1686,13 +2008,13 @@ document.addEventListener("DOMContentLoaded", function(){
 
                 <div class="product-price">
 
-                    ₹${product.price}
+                    ₹${price}
 
                     ${
                         discount > 0
                             ? `
                                 <del>
-                                    ₹${product.mrp}
+                                    ₹${mrp}
                                 </del>
 
                                 <em>
@@ -1740,17 +2062,15 @@ document.addEventListener("DOMContentLoaded", function(){
         `;
 
 
-        /* REMOVE */
+        /* REMOVE PRODUCT */
 
         card
             .querySelector(".remove-wishlist")
             .addEventListener(
                 "click",
-                function(){
+                function () {
 
-                    removeItem(
-                        product.id
-                    );
+                    removeItem(product.id);
 
                 }
             );
@@ -1762,33 +2082,26 @@ document.addEventListener("DOMContentLoaded", function(){
             .querySelector(".add-bag-btn")
             .addEventListener(
                 "click",
-                function(){
+                function () {
 
-                    addToCart(
-                        product
-                    );
+                    addToCart(product);
 
                     this.innerHTML =
                         '<i class="fa-solid fa-check"></i> Added';
 
-                    this.classList.add(
-                        "added"
-                    );
+                    this.classList.add("added");
 
 
-                    const button =
-                        this;
+                    const button = this;
 
 
                     setTimeout(
-                        function(){
+                        function () {
 
                             button.innerHTML =
                                 '<i class="fa-solid fa-bag-shopping"></i> Add to Bag';
 
-                            button.classList.remove(
-                                "added"
-                            );
+                            button.classList.remove("added");
 
                         },
                         1200
@@ -1804,12 +2117,10 @@ document.addEventListener("DOMContentLoaded", function(){
             .querySelector(".view-product-btn")
             .addEventListener(
                 "click",
-                function(){
+                function () {
 
                     const productName =
-                        encodeURIComponent(
-                            product.name
-                        );
+                        encodeURIComponent(product.name);
 
 
                     window.location.href =
@@ -1830,48 +2141,57 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       SIDEBAR COUNTS
+       16. SIDEBAR COUNTS
     ===================================================== */
 
-    function updateSidebarCounts(){
+    function updateSidebarCounts() {
 
-        document.getElementById(
-            "sidebarAllCount"
-        ).textContent =
-            wishlist.length;
+        const allCount =
+            document.getElementById("sidebarAllCount");
 
+        const fashionCount =
+            document.getElementById("sidebarFashionCount");
 
-        document.getElementById(
-            "sidebarFashionCount"
-        ).textContent =
-            countCategory("fashion");
+        const booksCount =
+            document.getElementById("sidebarBooksCount");
 
+        const stationeryCount =
+            document.getElementById("sidebarStationeryCount");
 
-        document.getElementById(
-            "sidebarBooksCount"
-        ).textContent =
-            countCategory("books");
+        const padsCount =
+            document.getElementById("sidebarPadsCount");
 
 
-        document.getElementById(
-            "sidebarStationeryCount"
-        ).textContent =
-            countCategory("stationery");
+        if (allCount) {
+            allCount.textContent = wishlist.length;
+        }
 
+        if (fashionCount) {
+            fashionCount.textContent = countCategory("fashion");
+        }
 
-        document.getElementById(
-            "sidebarPadsCount"
-        ).textContent =
-            countCategory("pads");
+        if (booksCount) {
+            booksCount.textContent = countCategory("books");
+        }
+
+        if (stationeryCount) {
+            stationeryCount.textContent = countCategory("stationery");
+        }
+
+        if (padsCount) {
+            padsCount.textContent = countCategory("pads");
+        }
 
     }
 
 
-    function countCategory(category){
+    function countCategory(category) {
 
         return wishlist.filter(
-            function(item){
+            function (item) {
+
                 return item.category === category;
+
             }
         ).length;
 
@@ -1879,84 +2199,82 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       SHARE
+       17. SHARE WISHLIST
     ===================================================== */
 
-    shareWishlistBtn.addEventListener(
-        "click",
-        async function(){
+    if (shareWishlistBtn) {
 
-            const shareText =
-                "My OZZO Wishlist";
+        shareWishlistBtn.addEventListener(
+            "click",
+            async function () {
+
+                const shareText =
+                    "My OZZO Wishlist";
 
 
-            if(
-                navigator.share
-            ){
+                if (navigator.share) {
 
-                try{
+                    try {
 
-                    await navigator.share({
+                        await navigator.share({
 
-                        title:
-                            "OZZO Wishlist",
+                            title: "OZZO Wishlist",
 
-                        text:
-                            shareText,
+                            text: shareText,
 
-                        url:
+                            url: window.location.href
+
+                        });
+
+                    }
+                    catch (error) {
+
+                        /* User closed share dialog */
+
+                    }
+
+                }
+
+                else {
+
+                    try {
+
+                        await navigator.clipboard.writeText(
                             window.location.href
+                        );
 
-                    });
+                        showToast(
+                            "Wishlist link copied"
+                        );
 
-                }
-                catch(error){
+                    }
+                    catch (error) {
 
-                    /* User closed share dialog */
+                        showToast(
+                            "Wishlist ready to share"
+                        );
 
-                }
-
-            }
-            else{
-
-                try{
-
-                    await navigator.clipboard.writeText(
-                        window.location.href
-                    );
-
-                    showToast(
-                        "Wishlist link copied"
-                    );
-
-                }
-                catch(error){
-
-                    showToast(
-                        "Wishlist ready to share"
-                    );
+                    }
 
                 }
 
             }
+        );
 
-        }
-    );
+    }
 
 
     /* =====================================================
-       TOAST
+       18. TOAST NOTIFICATION
     ===================================================== */
 
-    function showToast(message){
+    function showToast(message) {
 
         const existing =
-            document.querySelector(
-                ".wishlist-toast"
-            );
+            document.querySelector(".wishlist-toast");
 
 
-        if(existing){
+        if (existing) {
             existing.remove();
         }
 
@@ -1983,32 +2301,26 @@ document.addEventListener("DOMContentLoaded", function(){
         `;
 
 
-        document.body.appendChild(
-            toast
-        );
+        document.body.appendChild(toast);
 
 
         requestAnimationFrame(
-            function(){
+            function () {
 
-                toast.classList.add(
-                    "show"
-                );
+                toast.classList.add("show");
 
             }
         );
 
 
         setTimeout(
-            function(){
+            function () {
 
-                toast.classList.remove(
-                    "show"
-                );
+                toast.classList.remove("show");
 
 
                 setTimeout(
-                    function(){
+                    function () {
 
                         toast.remove();
 
@@ -2024,48 +2336,55 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
     /* =====================================================
-       NEWSLETTER
+       19. NEWSLETTER
     ===================================================== */
 
     const newsletterForm =
-        document.getElementById(
-            "newsletterForm"
-        );
+        document.getElementById("newsletterForm");
 
     const newsletterMessage =
-        document.getElementById(
-            "newsletterMessage"
+        document.getElementById("newsletterMessage");
+
+
+    if (newsletterForm) {
+
+        newsletterForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                if (newsletterMessage) {
+
+                    newsletterMessage.textContent =
+                        "Thank you for subscribing!";
+
+                }
+
+
+                newsletterForm.reset();
+
+            }
         );
 
-
-    newsletterForm.addEventListener(
-        "submit",
-        function(event){
-
-            event.preventDefault();
-
-
-            newsletterMessage.textContent =
-                "Thank you for subscribing!";
-
-
-            newsletterForm.reset();
-
-        }
-    );
+    }
 
 
     /* =====================================================
-       INITIAL
+       20. INITIALIZATION
     ===================================================== */
 
     updateCartCount();
 
+    updateSidebarCounts();
+
     renderWishlist();
 
-});
 
+});
 </script>
+
 
 
 </body>
