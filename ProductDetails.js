@@ -3198,62 +3198,7 @@ if (detailWishlistButton && product) {
     }
 
 
-    /* =========================================================
-       WISHLIST
-    ========================================================== */
-
-    const wishlistButton =
-        qs(
-            ".image-action"
-        );
-
-
-    if (
-        wishlistButton
-    ) {
-
-        wishlistButton.addEventListener(
-            "click",
-            () => {
-
-                wishlistButton.classList.toggle(
-                    "active"
-                );
-
-
-                const icon =
-                    wishlistButton.querySelector(
-                        "i"
-                    );
-
-
-                if (
-                    icon
-                ) {
-
-                    const active =
-                        wishlistButton.classList.contains(
-                            "active"
-                        );
-
-
-                    icon.classList.toggle(
-                        "fa-solid",
-                        active
-                    );
-
-
-                    icon.classList.toggle(
-                        "fa-regular",
-                        !active
-                    );
-
-                }
-
-            }
-        );
-
-    }
+   
 
 
     /* =========================================================
