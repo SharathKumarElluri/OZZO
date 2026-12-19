@@ -202,7 +202,7 @@
 
                     <a
                         class="header-icon wishlist-button"
-                        href="../Wishlist/Wishlist.html"
+                        href="/Wishlist.html"
                         title="Wishlist"
                         aria-label="Wishlist">
 
@@ -786,6 +786,7 @@
      JAVASCRIPT
 ===================================================== -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../Wishlist.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -1645,23 +1646,17 @@ productGrid.addEventListener("click", function (event) {
 
     /* WISHLIST */
 
-    const wishlistButton = event.target.closest(".wishlist");
+const wishlistButton = event.target.closest(".wishlist");
 
-    if (wishlistButton) {
+if (wishlistButton) {
 
-        event.preventDefault();
-        event.stopPropagation();
+    event.preventDefault();
 
-        wishlistButton.classList.toggle("active");
+    // Allow the global Wishlist.js handler to receive the click.
+    // Do not toggle the icon here.
 
-        const icon = wishlistButton.querySelector("i");
-        const isActive = wishlistButton.classList.contains("active");
-
-        icon.classList.toggle("fa-solid", isActive);
-        icon.classList.toggle("fa-regular", !isActive);
-
-        return;
-    }
+    return;
+}
 
 
     /* ADD TO CART */

@@ -2667,6 +2667,128 @@ else {
 
     }
 
+    
+
+    /* =========================================================
+   PRODUCT DETAILS — SHARED WISHLIST INTEGRATION
+========================================================= */
+
+const productDetailsItem = $("productDetailsItem");
+
+const detailWishlistButton = qs(".image-action");
+
+if (productDetailsItem && product) {
+
+    // Make the product details container readable
+    // by the shared Wishlist.js script.
+    productDetailsItem.classList.add("product-item");
+
+    const wishlistCategory =
+        product.categoryKey === "fashion"
+            ? "fashion"
+            : product.categoryKey === "books"
+                ? "Books"
+                : product.categoryKey === "stationery"
+                    ? "Stationery"
+                    : product.categoryKey === "pads"
+                        ? "Pads"
+                        : product.categoryKey === "gas"
+                            ? "Gas"
+                            : product.category;
+
+    productDetailsItem.dataset.productId =
+        String(product.id || "");
+
+    productDetailsItem.dataset.name =
+        String(product.name || "");
+
+    productDetailsItem.dataset.price =
+        String(Number(product.price) || 0);
+
+    productDetailsItem.dataset.mrp =
+        String(Number(product.mrp) || 0);
+
+    productDetailsItem.dataset.rating =
+        String(Number(product.rating) || 0);
+
+    productDetailsItem.dataset.reviews =
+        String(Number(product.reviews) || 0);
+
+    productDetailsItem.dataset.brand =
+        String(product.brand || "OZZO");
+
+    productDetailsItem.dataset.subcategory =
+        String(product.subcategory || "");
+
+    productDetailsItem.dataset.productCategory =
+        wishlistCategory;
+
+    productDetailsItem.dataset.category =
+        wishlistCategory;
+
+    productDetailsItem.dataset.image =
+        String(product.images?.[0] || "");
+}
+
+
+/* =========================================================
+   RESTORE SAVED WISHLIST HEART STATE
+========================================================= */
+
+if (detailWishlistButton && product) {
+
+    detailWishlistButton.classList.add("wishlist");
+
+    let savedWishlist = [];
+
+    try {
+
+        savedWishlist = JSON.parse(
+            localStorage.getItem("ozzoWishlist") || "[]"
+        );
+
+        if (!Array.isArray(savedWishlist)) {
+            savedWishlist = [];
+        }
+
+    } catch (error) {
+
+        savedWishlist = [];
+
+    }
+
+    const alreadySaved = savedWishlist.some(item => {
+
+        return String(
+            item.id || item.productId || ""
+        ) === String(product.id);
+
+    });
+
+    detailWishlistButton.classList.toggle(
+        "active",
+        alreadySaved
+    );
+
+    const heartIcon =
+        detailWishlistButton.querySelector("i");
+
+    if (heartIcon) {
+
+        heartIcon.classList.toggle(
+            "fa-solid",
+            alreadySaved
+        );
+
+        heartIcon.classList.toggle(
+            "fa-regular",
+            !alreadySaved
+        );
+
+    }
+
+}
+
 
     /* =========================================================
        BASIC PRODUCT DETAILS

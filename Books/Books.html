@@ -2,323 +2,321 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>OZZO | Books</title>
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="/OZZO logo.png"
-    >
-
-
-    <!-- =========================================================
-         BOOTSTRAP
-    ========================================================== -->
+    <link rel="icon" type="image/png" href="/OZZO logo.png">
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-
-
-    <!-- =========================================================
-         FONT AWESOME
-    ========================================================== -->
+        rel="stylesheet">
 
     <link
         rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-
-
-    <!-- =========================================================
-         GOOGLE FONTS
-    ========================================================== -->
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-        rel="stylesheet"
-    >
+        rel="stylesheet">
 
-
-    <!-- =========================================================
-         BOOKS CSS
-    ========================================================== -->
-
-    <link
-        rel="stylesheet"
-        href="Books.css"
-    >
-
+    <link rel="stylesheet" href="Books.css">
 </head>
-
 
 <body>
 
+    <!-- =========================================================
+         TOP BAR
+    ========================================================== -->
 
-<!-- =========================================================
-     TOP BAR
-========================================================= -->
+    <div class="top-bar">
 
-<div class="top-bar">
+        <div class="container-fluid top-bar-inner px-4">
 
-    <div class="container-fluid top-bar-inner px-4">
+            <div class="shipping-text">
+                <i class="fa-solid fa-truck" aria-hidden="true"></i>
+                <span>Free shipping on orders above ₹999</span>
+            </div>
 
-        <div class="shipping-text">
+            <div class="top-links">
 
-            <i
-                class="fa-solid fa-truck"
-                aria-hidden="true"
-            ></i>
+                <a href="#" class="login-link" title="Login" aria-label="Login">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                    Login
+                </a>
 
-            <span>
-                Free shipping on orders above ₹999
-            </span>
+                <span>|</span>
 
-        </div>
+                <a href="/Faq/Faq.html">Help</a>
 
-
-        <div class="top-links">
-
-            <!--<a href="#">
-                Track Order
-            </a>
-
-            <span>|</span>-->
-            
-            <a
-                href="#"
-                class="login-link"
-                title="Login"
-                aria-label="Login"
-            >
-
-                <i
-                    class="fa-regular fa-user"
-                    aria-hidden="true">
-                </i>
-
-                Login
-
-            </a>
-
-             <span>|</span>
-
-
-            <a href="/Faq/Faq.html">
-                Help
-            </a>   
+            </div>
 
         </div>
 
     </div>
 
-</div>
+
+    <!-- =========================================================
+         HEADER
+    ========================================================== -->
+
+    <header class="main-header">
+
+        <nav class="navbar navbar-expand-xl">
+
+            <div class="container-fluid px-4">
+
+                <div class="ozzo-header-logo-wrap">
+
+                    <a href="../index.html" class="desktop-logo-link">
+                        <img
+                            src="../OZZO logo1.jpeg"
+                            alt="OZZO"
+                            class="desktop-logo">
+                    </a>
+
+                    <a href="../index.html" class="mobile-logo-link">
+                        <img
+                            src="../OZZO logo1.jpeg"
+                            alt="OZZO"
+                            class="mobile-logo">
+                    </a>
+
+                </div>
 
 
-<!-- =========================================================
-     HEADER
-========================================================= -->
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#ozzoNavbar"
+                    aria-controls="ozzoNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                    title="Toggle navigation">
 
-<header class="main-header">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
 
-    <nav class="navbar navbar-expand-xl">
+                </button>
+
+
+                <div class="collapse navbar-collapse" id="ozzoNavbar">
+
+                    <ul class="navbar-nav main-nav mx-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="../Fashion/Fashion.html">Fashion</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="Books.html">Books</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="../Stationary/Stationary.html">Stationery</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="../Pads/Pads.html">Pads</a>
+                        </li>
+
+                    </ul>
+
+
+                    <div class="header-actions">
+
+                        <div class="search-box">
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search books..."
+                                aria-label="Search books">
+
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+
+                        </div>
+
+
+                        <a
+                            class="header-icon wishlist-button"
+                            href="../Wishlist.html"
+                            title="Wishlist"
+                            aria-label="Wishlist">
+
+                            <i class="fa-regular fa-heart"></i>
+
+                        </a>
+
+
+                        <a
+                            href="../Cart/Cart.html"
+                            class="header-icon cart-button"
+                            id="headerCartButton"
+                            title="Shopping Cart"
+                            aria-label="Shopping Cart">
+
+                            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+
+                            <span class="cart-count" id="cartCount">0</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================================================
+         BOOKS HERO
+    ========================================================== -->
+
+    <section class="books-hero">
+
+        <img
+            class="books-hero-bg"
+            src="../Books hero.png"
+            alt="OZZO Books">
+
+        <div class="books-hero-overlay"></div>
+
+        <div class="container-fluid p-0">
+
+            <div class="books-hero-content">
+
+                <div class="books-hero-copy">
+
+                    <div class="hero-small-title">
+                        OZZO BOOKS
+                    </div>
+
+                    <h1>
+                        Stories that stay<br>
+                        with you.
+                    </h1>
+
+                    <p>
+                        Discover timeless stories, thoughtful self-help,
+                        academic essentials and books that make everyday
+                        moments more meaningful.
+                    </p>
+
+                    <a href="#booksProducts" class="hero-btn">
+                        Explore Books
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="books-hero-image-area"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         BOOK CATEGORIES
+    ========================================================== -->
+
+    <section class="book-categories">
 
         <div class="container-fluid px-4">
 
+            <div class="section-title">
 
-         <!-- =========================================================
-                OZZO LOGO
-         ========================================================= -->
+                <div>
+                    <span>EXPLORE</span>
+                    <h2>Book Categories</h2>
+                </div>
 
-          <div class="ozzo-header-logo-wrap">
-               <a
-                   href="../index.html"
-                  class="desktop-logo-link"
-              >
-                  <img
-                      src="../OZZO logo1.jpeg"
-                       alt="OZZO"
-                      class="desktop-logo"
-                    >
-              </a>
-              <a
-                   href="../index.html"
-                   class="mobile-logo-link"
-              >
-                  <img
-                     src="../OZZO logo1.jpeg"
-                     alt="OZZO"
-                        class="mobile-logo"
-                    >
-              </a>
-          </div>
+            </div>
 
 
-            <!-- MOBILE MENU -->
+            <div class="row g-3">
 
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#ozzoNavbar"
-                aria-controls="ozzoNavbar"
-                aria-expanded="false"
-                aria-label="Toggle navigation"
-                title="Toggle navigation"
-            >
-
-                <i
-                    class="fa-solid fa-bars"
-                    aria-hidden="true"
-                ></i>
-
-            </button>
-
-
-            <!-- NAVIGATION -->
-
-            <div
-                class="collapse navbar-collapse"
-                id="ozzoNavbar"
-            >
-
-                <ul class="navbar-nav main-nav mx-auto">
-
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="../index.html"
-                        >
-                            Home
-                        </a>
-
-                    </li>
-
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="../Fashion/Fashion.html"
-                        >
-                            Fashion
-                        </a>
-
-                    </li>
-
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link active"
-                            href="Books.html"
-                        >
-                            Books
-                        </a>
-
-                    </li>
-
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="../Stationary/Stationary.html"
-                        >
-                            Stationery
-                        </a>
-
-                    </li>
-
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="../Pads/Pads.html"
-                        >
-                            Pads
-                        </a>
-
-                    </li>
-
-                    <!--<li class="nav-item">
-                        <a class="nav-link" href="/Gas/Gas.html">Gas</a>
-                    </li>-->
-
-                </ul>
-
-
-                <!-- HEADER ACTIONS -->
-
-                <div class="header-actions">
-
-
-                    <!-- SEARCH -->
-
-                    <div class="search-box">
-
-                        <input
-                            type="text"
-                            id="searchInput"
-                            placeholder="Search books..."
-                            aria-label="Search books"
-                        >
-
-                        <i
-                            class="fa-solid fa-magnifying-glass"
-                            aria-hidden="true"
-                        ></i>
-
-                    </div>
-
-
-                    <!-- WISHLIST -->
+                <div class="col-6 col-md-4">
 
                     <a
-                        class="header-icon wishlist-button"
-                        href="../Wishlist/Wishlist.html"
-                        title="Wishlist"
-                        aria-label="Wishlist"
-                    >
+                        href="#booksProducts"
+                        class="book-category"
+                        data-filter="fiction">
 
-                        <i class="fa-regular fa-heart"></i>
+                        <img
+                            src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85"
+                            alt="Fiction books"
+                            loading="lazy">
+
+                        <div class="category-overlay"></div>
+
+                        <div class="category-content">
+                            <span>01</span>
+                            <h3>Fiction</h3>
+                            <p>Explore collection →</p>
+                        </div>
 
                     </a>
 
+                </div>
 
-                    <!-- CART -->
+
+                <div class="col-6 col-md-4">
 
                     <a
-                        href="../Cart/Cart.html"
-                        class="header-icon cart-button"
-                        id="headerCartButton"
-                        title="Shopping Cart"
-                        aria-label="Shopping Cart"
-                    >
+                        href="#booksProducts"
+                        class="book-category"
+                        data-filter="selfhelp">
 
-                        <i
-                            class="fa-solid fa-bag-shopping"
-                            aria-hidden="true"
-                        ></i>
+                        <img
+                            src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=85"
+                            alt="Self help books"
+                            loading="lazy">
 
-                        <span
-                            class="cart-count"
-                            id="cartCount"
-                        >
-                            0
-                        </span>
+                        <div class="category-overlay"></div>
+
+                        <div class="category-content">
+                            <span>02</span>
+                            <h3>Self Help</h3>
+                            <p>Explore collection →</p>
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <div class="col-6 col-md-4">
+
+                    <a
+                        href="#booksProducts"
+                        class="book-category"
+                        data-filter="academic">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=900&q=85"
+                            alt="Academic books"
+                            loading="lazy">
+
+                        <div class="category-overlay"></div>
+
+                        <div class="category-content">
+                            <span>03</span>
+                            <h3>Academic</h3>
+                            <p>Explore collection →</p>
+                        </div>
 
                     </a>
 
@@ -328,2676 +326,1491 @@
 
         </div>
 
-    </nav>
-
-</header>
+    </section>
 
 
-<!-- =========================================================
-     BOOKS HERO
-========================================================= -->
+    <!-- =========================================================
+         PRODUCTS
+    ========================================================== -->
 
-<section class="books-hero">
+    <section class="books-products" id="booksProducts">
 
+        <div class="container-fluid px-4">
 
-    <img
-        class="books-hero-bg"
-        src="../Books hero.png"
-        alt="OZZO Books"
-    >
+            <div class="products-heading">
 
-
-    <div class="books-hero-overlay"></div>
-
-
-    <div class="container-fluid p-0">
-
-        <div class="books-hero-content">
-
-
-            <div class="books-hero-copy">
-
-                <div class="hero-small-title">
-                    OZZO BOOKS
+                <div>
+                    <span class="section-label">OZZO COLLECTION</span>
+                    <h2>Popular Books</h2>
                 </div>
 
 
-                <h1>
-                    Stories that stay<br>
-                    with you.
-                </h1>
-
-
-                <p>
-                    Discover timeless stories, thoughtful self-help,
-                    academic essentials and books that make everyday
-                    moments more meaningful.
-                </p>
-
-
-                <a
-                    href="#booksProducts"
-                    class="hero-btn"
-                >
-                    Explore Books
-
-                    <span>
-                        →
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <div class="books-hero-image-area"></div>
-
-        </div>
-
-    </div>
-
-
-</section>
-
-
-<!-- =========================================================
-     BOOK CATEGORIES
-========================================================= -->
-
-<section class="book-categories">
-
-    <div class="container-fluid px-4">
-
-
-        <div class="section-title">
-
-            <div>
-
-                <span>
-                    EXPLORE
-                </span>
-
-                <h2>
-                    Book Categories
-                </h2>
-
-            </div>
-
-        </div>
-
-
-        <div class="row g-3">
-
-
-            <!-- FICTION -->
-
-            <div class="col-6 col-md-4">
-
-                <a
-                    href="#booksProducts"
-                    class="book-category"
-                    data-filter="fiction"
-                >
-
-                    <img
-                        src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85"
-                        alt="Fiction books"
-                        loading="lazy"
-                    >
-
-                    <div class="category-overlay"></div>
-
-
-                    <div class="category-content">
-
-                        <span>
-                            01
-                        </span>
-
-                        <h3>
-                            Fiction
-                        </h3>
-
-                        <p>
-                            Explore collection →
-                        </p>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-
-            <!-- SELF HELP -->
-
-            <div class="col-6 col-md-4">
-
-                <a
-                    href="#booksProducts"
-                    class="book-category"
-                    data-filter="selfhelp"
-                >
-
-                    <img
-                        src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=85"
-                        alt="Self help books"
-                        loading="lazy"
-                    >
-
-                    <div class="category-overlay"></div>
-
-
-                    <div class="category-content">
-
-                        <span>
-                            02
-                        </span>
-
-                        <h3>
-                            Self Help
-                        </h3>
-
-                        <p>
-                            Explore collection →
-                        </p>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-
-            <!-- ACADEMIC -->
-
-            <div class="col-6 col-md-4">
-
-                <a
-                    href="#booksProducts"
-                    class="book-category"
-                    data-filter="academic"
-                >
-
-                    <img
-                        src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=900&q=85"
-                        alt="Academic books"
-                        loading="lazy"
-                    >
-
-                    <div class="category-overlay"></div>
-
-
-                    <div class="category-content">
-
-                        <span>
-                            03
-                        </span>
-
-                        <h3>
-                            Academic
-                        </h3>
-
-                        <p>
-                            Explore collection →
-                        </p>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================================
-     PRODUCTS
-========================================================= -->
-
-<section
-    class="books-products"
-    id="booksProducts"
->
-
-    <div class="container-fluid px-4">
-
-
-        <div class="products-heading">
-
-            <div>
-
-                <span class="section-label">
-                    OZZO COLLECTION
-                </span>
-
-                <h2>
-                    Popular Books
-                </h2>
-
-            </div>
-
-
-            <div class="product-filters">
-
-                <button
-                    class="filter-btn active"
-                    type="button"
-                    data-filter="all"
-                >
-                    All
-                </button>
-
-
-                <button
-                    class="filter-btn"
-                    type="button"
-                    data-filter="fiction"
-                >
-                    Fiction
-                </button>
-
-
-                <button
-                    class="filter-btn"
-                    type="button"
-                    data-filter="selfhelp"
-                >
-                    Self Help
-                </button>
-
-
-                <button
-                    class="filter-btn"
-                    type="button"
-                    data-filter="academic"
-                >
-                    Academic
-                </button>
-
-            </div>
-
-        </div>
-
-
-        <div id="productGrid">
-
-
-            <!-- =================================================
-                 BOOK 1
-            ================================================== -->
-
-            <div
-                class="product-item"
-                data-category="selfhelp"
-                data-name="Atomic Habits"
-                data-product-id="book-001"
-                data-brand="OZZO Books"
-                data-price="499"
-                data-mrp="699"
-                data-rating="5"
-                data-reviews="203"
-            >
-
-                <div class="book-product-card">
-
-
-                    <div class="book-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=85"
-                            alt="Atomic Habits book"
-                            loading="lazy"
-                        >
-
-
-                        <span class="product-badge">
-                            BESTSELLER
-                        </span>
-
-
-                        <button
-                            class="wishlist"
-                            type="button"
-                            title="Add Atomic Habits to wishlist"
-                            aria-label="Add Atomic Habits to wishlist"
-                        >
-
-                            <i
-                                class="fa-regular fa-heart"
-                                aria-hidden="true"
-                            ></i>
-
-                        </button>
-
-                    </div>
-
-
-                    <div class="product-info">
-
-                        <div class="product-main-row">
-
-                            <div class="product-title-area">
-
-                                <span>
-                                    SELF HELP
-                                </span>
-
-
-                                <h3>
-                                    Atomic Habits
-                                </h3>
-
-                            </div>
-
-
-                            <button
-                                class="add-cart"
-                                type="button"
-                                data-name="Atomic Habits"
-                                data-price="499"
-                                data-mrp="699"
-                            >
-                                Add to Cart
-                            </button>
-
-                        </div>
-
-
-                        <div class="rating">
-
-                            <span>
-                                ★★★★★
-                            </span>
-
-                            <small>
-                                (203)
-                            </small>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            ₹499
-
-                            <del>
-                                ₹699
-                            </del>
-
-                        </div>
-
-                    </div>
+                <div class="product-filters">
+
+                    <button class="filter-btn active" type="button" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" type="button" data-filter="fiction">
+                        Fiction
+                    </button>
+
+                    <button class="filter-btn" type="button" data-filter="selfhelp">
+                        Self Help
+                    </button>
+
+                    <button class="filter-btn" type="button" data-filter="academic">
+                        Academic
+                    </button>
 
                 </div>
 
             </div>
 
 
-            <!-- =================================================
-                 BOOK 2
-            ================================================== -->
+            <div id="productGrid">
 
-            <div
-                class="product-item"
-                data-category="fiction"
-                data-name="The Alchemist"
-                data-product-id="book-002"
-                data-brand="OZZO Books"
-                data-price="399"
-                data-mrp="599"
-                data-rating="5"
-                data-reviews="167"
-            >
 
-                <div class="book-product-card">
-
-                    <div class="book-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=700&q=85"
-                            alt="The Alchemist"
-                            loading="lazy"
-                        >
-
-
-                        <span class="product-badge">
-                            CLASSIC
-                        </span>
-
-
-                        <button
-                            class="wishlist"
-                            type="button"
-                            title="Add The Alchemist to wishlist"
-                            aria-label="Add The Alchemist to wishlist"
-                        >
-
-                            <i
-                                class="fa-regular fa-heart"
-                                aria-hidden="true"
-                            ></i>
-
-                        </button>
-
-                    </div>
-
-
-                    <div class="product-info">
-
-                        <div class="product-main-row">
-
-                            <div class="product-title-area">
-
-                                <span>
-                                    FICTION
-                                </span>
-
-
-                                <h3>
-                                    The Alchemist
-                                </h3>
-
-                            </div>
-
-
-                            <button
-                                class="add-cart"
-                                type="button"
-                                data-name="The Alchemist"
-                                data-price="399"
-                                data-mrp="599"
-                            >
-                                Add to Cart
-                            </button>
-
-                        </div>
-
-
-                        <div class="rating">
-
-                            <span>
-                                ★★★★★
-                            </span>
-
-                            <small>
-                                (167)
-                            </small>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            ₹399
-
-                            <del>
-                                ₹599
-                            </del>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 BOOK 3
-            ================================================== -->
-
-            <div
-                class="product-item"
-                data-category="selfhelp"
-                data-name="Think Like a Monk"
-                data-product-id="book-003"
-                data-brand="OZZO Books"
-                data-price="449"
-                data-mrp="650"
-                data-rating="5"
-                data-reviews="118"
-            >
-
-                <div class="book-product-card">
-
-                    <div class="book-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=85"
-                            alt="Think Like a Monk"
-                            loading="lazy"
-                        >
-
-
-                        <button
-                            class="wishlist"
-                            type="button"
-                            title="Add Think Like a Monk to wishlist"
-                            aria-label="Add Think Like a Monk to wishlist"
-                        >
-
-                            <i
-                                class="fa-regular fa-heart"
-                                aria-hidden="true"
-                            ></i>
-
-                        </button>
-
-                    </div>
-
-
-                    <div class="product-info">
-
-                        <div class="product-main-row">
-
-                            <div class="product-title-area">
-
-                                <span>
-                                    SELF HELP
-                                </span>
-
-
-                                <h3>
-                                    Think Like a Monk
-                                </h3>
-
-                            </div>
-
-
-                            <button
-                                class="add-cart"
-                                type="button"
-                                data-name="Think Like a Monk"
-                                data-price="449"
-                                data-mrp="650"
-                            >
-                                Add to Cart
-                            </button>
-
-                        </div>
-
-
-                        <div class="rating">
-
-                            <span>
-                                ★★★★★
-                            </span>
-
-                            <small>
-                                (118)
-                            </small>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            ₹449
-
-                            <del>
-                                ₹650
-                            </del>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 BOOK 4
-            ================================================== -->
-
-            <div
-                class="product-item"
-                data-category="fiction"
-                data-name="The Great Gatsby"
-                data-product-id="book-004"
-                data-brand="OZZO Books"
-                data-price="349"
-                data-mrp="499"
-                data-rating="5"
-                data-reviews="94"
-            >
-
-                <div class="book-product-card">
-
-                    <div class="book-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1531901599143-df5010ab9438?auto=format&fit=crop&w=700&q=85"
-                            alt="The Great Gatsby"
-                            loading="lazy"
-                        >
-
-
-                        <span class="product-badge">
-                            TOP PICK
-                        </span>
-
-
-                        <button
-                            class="wishlist"
-                            type="button"
-                            title="Add The Great Gatsby to wishlist"
-                            aria-label="Add The Great Gatsby to wishlist"
-                        >
-
-                            <i
-                                class="fa-regular fa-heart"
-                                aria-hidden="true"
-                            ></i>
-
-                        </button>
-
-                    </div>
-
-
-                    <div class="product-info">
-
-                        <div class="product-main-row">
-
-                            <div class="product-title-area">
-
-                                <span>
-                                    FICTION
-                                </span>
-
-
-                                <h3>
-                                    The Great Gatsby
-                                </h3>
-
-                            </div>
-
-
-                            <button
-                                class="add-cart"
-                                type="button"
-                                data-name="The Great Gatsby"
-                                data-price="349"
-                                data-mrp="499"
-                            >
-                                Add to Cart
-                            </button>
-
-                        </div>
-
-
-                        <div class="rating">
-
-                            <span>
-                                ★★★★★
-                            </span>
-
-                            <small>
-                                (94)
-                            </small>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            ₹349
-
-                            <del>
-                                ₹499
-                            </del>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 BOOK 5
-            ================================================== -->
-
-            <div
-                class="product-item"
-                data-category="academic"
-                data-name="Fundamentals of Mathematics"
-                data-product-id="book-005"
-                data-brand="OZZO Books"
-                data-price="599"
-                data-mrp="799"
-                data-rating="5"
-                data-reviews="72"
-            >
-
-                <div class="book-product-card">
-
-                    <div class="book-image">
-
-                        <img
-                            src="../book.jpg"
-                            alt="Fundamentals of Mathematics"
-                            loading="lazy"
-                        >
-
-
-                        <button
-                            class="wishlist"
-                            type="button"
-                            title="Add Fundamentals of Mathematics to wishlist"
-                            aria-label="Add Fundamentals of Mathematics to wishlist"
-                        >
-
-                            <i
-                                class="fa-regular fa-heart"
-                                aria-hidden="true"
-                            ></i>
-
-                        </button>
-
-                    </div>
-
-
-                    <div class="product-info">
-
-                        <div class="product-main-row">
-
-                            <div class="product-title-area">
-
-                                <span>
-                                    ACADEMIC
-                                </span>
-
-
-                                <h3>
-                                    Fundamentals of Mathematics
-                                </h3>
-
-                            </div>
-
-
-                            <button
-                                class="add-cart"
-                                type="button"
-                                data-name="Fundamentals of Mathematics"
-                                data-price="599"
-                                data-mrp="799"
-                            >
-                                Add to Cart
-                            </button>
-
-                        </div>
-
-
-                        <div class="rating">
-
-                            <span>
-                                ★★★★★
-                            </span>
-
-                            <small>
-                                (72)
-                            </small>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            ₹599
-
-                            <del>
-                                ₹799
-                            </del>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 BOOK 6
-            ================================================== -->
-
-            <div
-                class="product-item"
-                data-category="fiction"
-                data-name="Pride and Prejudice"
-                data-product-id="book-006"
-                data-brand="OZZO Books"
-                data-price="379"
-                data-mrp="549"
-                data-rating="5"
-                data-reviews="86"
-            >
-
-                <div class="book-product-card">
-
-                    <div class="book-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1495640388908-05fa85288e61?auto=format&fit=crop&w=700&q=85"
-                            alt="Pride and Prejudice"
-                            loading="lazy"
-                        >
-
-
-                        <button
-                            class="wishlist"
-                            type="button"
-                            title="Add Pride and Prejudice to wishlist"
-                            aria-label="Add Pride and Prejudice to wishlist"
-                        >
-
-                            <i
-                                class="fa-regular fa-heart"
-                                aria-hidden="true"
-                            ></i>
-
-                        </button>
-
-                    </div>
-
-
-                    <div class="product-info">
-
-                        <div class="product-main-row">
-
-                            <div class="product-title-area">
-
-                                <span>
-                                    FICTION
-                                </span>
-
-
-                                <h3>
-                                    Pride and Prejudice
-                                </h3>
-
-                            </div>
-
-
-                            <button
-                                class="add-cart"
-                                type="button"
-                                data-name="Pride and Prejudice"
-                                data-price="379"
-                                data-mrp="549"
-                            >
-                                Add to Cart
-                            </button>
-
-                        </div>
-
-
-                        <div class="rating">
-
-                            <span>
-                                ★★★★★
-                            </span>
-
-                            <small>
-                                (86)
-                            </small>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            ₹379
-
-                            <del>
-                                ₹549
-                            </del>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 BOOK 7
-            ================================================== -->
-
-            <div
-                class="product-item"
-                data-category="academic"
-                data-name="Computer Science Essentials"
-                data-product-id="book-007"
-                data-brand="OZZO Books"
-                data-price="699"
-                data-mrp="899"
-                data-rating="5"
-                data-reviews="51"
-            >
-
-                <div class="book-product-card">
-
-                    <div class="book-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=700&q=85"
-                            alt="Computer Science Essentials"
-                            loading="lazy"
-                        >
-
-
-                        <span class="product-badge">
-                            NEW
-                        </span>
-
-
-                        <button
-                            class="wishlist"
-                            type="button"
-                            title="Add Computer Science Essentials to wishlist"
-                            aria-label="Add Computer Science Essentials to wishlist"
-                        >
-
-                            <i
-                                class="fa-regular fa-heart"
-                                aria-hidden="true"
-                            ></i>
-
-                        </button>
-
-                    </div>
-
-
-                    <div class="product-info">
-
-                        <div class="product-main-row">
-
-                            <div class="product-title-area">
-
-                                <span>
-                                    ACADEMIC
-                                </span>
-
-
-                                <h3>
-                                    Computer Science Essentials
-                                </h3>
-
-                            </div>
-
-
-                            <button
-                                class="add-cart"
-                                type="button"
-                                data-name="Computer Science Essentials"
-                                data-price="699"
-                                data-mrp="899"
-                            >
-                                Add to Cart
-                            </button>
-
-                        </div>
-
-
-                        <div class="rating">
-
-                            <span>
-                                ★★★★★
-                            </span>
-
-                            <small>
-                                (51)
-                            </small>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            ₹699
-
-                            <del>
-                                ₹899
-                            </del>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================================
-                 BOOK 8
-            ================================================== -->
-
-            <div
-                class="product-item"
-                data-category="selfhelp"
-                data-name="The Power of Now"
-                data-product-id="book-008"
-                data-brand="OZZO Books"
-                data-price="425"
-                data-mrp="599"
-                data-rating="5"
-                data-reviews="105"
-            >
-
-                <div class="book-product-card">
-
-                    <div class="book-image">
-
-                        <img
-                            src="https://images.unsplash.com/photo-1511108690759-009324a90311?auto=format&fit=crop&w=700&q=85"
-                            alt="The Power of Now"
-                            loading="lazy"
-                        >
-
-
-                        <button
-                            class="wishlist"
-                            type="button"
-                            title="Add The Power of Now to wishlist"
-                            aria-label="Add The Power of Now to wishlist"
-                        >
-
-                            <i
-                                class="fa-regular fa-heart"
-                                aria-hidden="true"
-                            ></i>
-
-                        </button>
-
-                    </div>
-
-
-                    <div class="product-info">
-
-                        <div class="product-main-row">
-
-                            <div class="product-title-area">
-
-                                <span>
-                                    SELF HELP
-                                </span>
-
-
-                                <h3>
-                                    The Power of Now
-                                </h3>
-
-                            </div>
-
-
-                            <button
-                                class="add-cart"
-                                type="button"
-                                data-name="The Power of Now"
-                                data-price="425"
-                                data-mrp="599"
-                            >
-                                Add to Cart
-                            </button>
-
-                        </div>
-
-
-                        <div class="rating">
-
-                            <span>
-                                ★★★★★
-                            </span>
-
-                            <small>
-                                (105)
-                            </small>
-
-                        </div>
-
-
-                        <div class="price">
-
-                            ₹425
-
-                            <del>
-                                ₹599
-                            </del>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div
-            class="no-products"
-            id="noProducts"
-        >
-            No books found.
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================================
-     PROMOTION
-========================================================= -->
-
-<section class="books-promo">
-
-    <div class="container-fluid">
-
-        <div class="books-promo-box">
-
-
-            <div class="promo-copy">
-
-                <span>
-                    OZZO BOOK OFFER
-                </span>
-
-
-                <h2>
-                    Buy More.<br>
-                    Read More.
-                </h2>
-
-
-                <p>
-                    Pick your next favourite book and
-                    save more on your reading list.
-                </p>
-
-
-                <a href="#booksProducts">
-                    Shop Books →
-                </a>
-
-            </div>
-
-
-            <div class="promo-image">
-
-                <img
-                    src="../Books hero.png"
-                    alt="Books promotion"
-                >
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     FOOTER
-========================================================== -->
-
-<footer class="footer">
-
-    <div class="container-fluid px-lg-5">
-
-        <div class="footer-main">
-
-
-            <!-- BRAND -->
-
-            <div class="footer-brand">
-
-                <div class="footer-logo">
-                    OZZO
-                </div>
-
-                <div class="footer-categories">
-
-                    Fashion
-
-                    <span>•</span>
-
-                    Books
-
-                    <span>•</span>
-
-                    Stationery
-
-                    <span>•</span>
-
-                    Pads
-
-
-                </div>
-
-            </div>
-
-
-            <!-- QUICK LINKS -->
-
-            <div class="footer-column">
-
-                <h4>
-                    Quick Links
-                </h4>
-
-                <a href="/index.html">
-                    Home
-                </a>
-
-                <a href="/Careers/Careers.html">
-                    Careers
-                </a>
-
-                <a href="/About Us/About.html">
-                    About Us
-                </a>
-
-                <a href="/Faq/Faq.html">
-                    FAQs
-                </a>
-
-                <a href="/Contact/Contact.html">
-                    Contact
-                </a>
-
-            </div>
-
- <!-- CATEGORIES -->
-
-            <div class="footer-column">
-
-                <h4>
-                    Categories
-                </h4>
-
-                <a href="/Fashion/Fashion.html">
-                    Fashion
-                </a>
-
-                <a href="/Comming Soon.html">
-                    Books
-                </a>
-
-                <a href="/Comming Soon.html">
-                    Stationery
-                </a>
-
-                <a href="/Pads/Pads.html">
-                    Pads
-                </a>
-
-            </div>
-
-
-            <!-- SERVICES -->
-
-            <div class="footer-column">
-
-                <h4>
-                    Services
-                </h4>
-
-                <a href="/Comming Soon.html">
-                    Groceries
-                </a>
-
-                <a href="/Comming Soon.html">
-                    Home Cleaning
-                </a>
-
-                <a href="/Comming Soon.html">
-                    Car Rentals
-                </a>
-
-                <a href="/Comming Soon.html">
-                    Computer Services
-                </a>
-
-            </div>
-
-
-            <!-- NEWSLETTER -->
-
-            <div class="footer-newsletter">
-
-                <h4>
-                    Join Our Newsletter
-                </h4>
-
-                <p>
-                    Get updates on new arrivals and special offers.
-                </p>
-
-
-                <form id="newsletterForm">
-
-                    <div class="newsletter-input">
-
-                        <input
-                            type="email"
-                            id="newsletterEmail"
-                            placeholder="Enter your email address"
-                            required
-                        >
-
-                        <button
-                            type="submit"
-                            title="Subscribe"
-                            aria-label="Subscribe"
-                        >
-                            →
-                        </button>
-
-                    </div>
-
-                </form>
-
+                <!-- =================================================
+                     BOOK 1
+                ================================================== -->
 
                 <div
-                    class="newsletter-message"
-                    id="newsletterMessage"
-                ></div>
+                    class="product-item"
+                    data-category="selfhelp"
+                    data-product-category="Books"
+                    data-subcategory="Self Help"
+                    data-name="Atomic Habits"
+                    data-product-id="book-001"
+                    data-brand="OZZO Books"
+                    data-price="499"
+                    data-mrp="699"
+                    data-rating="5"
+                    data-reviews="203">
+
+                    <div class="book-product-card">
+
+                        <div class="book-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=700&q=85"
+                                alt="Atomic Habits book"
+                                loading="lazy">
+
+                            <span class="product-badge">BESTSELLER</span>
+
+                            <button
+                                class="wishlist"
+                                type="button"
+                                title="Add Atomic Habits to wishlist"
+                                aria-label="Add Atomic Habits to wishlist">
+
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
 
 
-                <div class="social-icons">
+                        <div class="product-info">
+
+                            <div class="product-main-row">
+
+                                <div class="product-title-area">
+                                    <span>SELF HELP</span>
+                                    <h3>Atomic Habits</h3>
+                                </div>
+
+                                <button
+                                    class="add-cart"
+                                    type="button"
+                                    data-name="Atomic Habits"
+                                    data-price="499"
+                                    data-mrp="699">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                            <div class="rating">
+                                <span>★★★★★</span>
+                                <small>(203)</small>
+                            </div>
+
+                            <div class="price">
+                                ₹499
+                                <del>₹699</del>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
 
-                    <a
-                        href="#"
-                        title="Facebook"
-                        aria-label="Facebook"
-                    >
-                        <i class="fa-brands fa-facebook-f"></i>
+                <!-- =================================================
+                     BOOK 2
+                ================================================== -->
+
+                <div
+                    class="product-item"
+                    data-category="fiction"
+                    data-product-category="Books"
+                    data-subcategory="Fiction"
+                    data-name="The Alchemist"
+                    data-product-id="book-002"
+                    data-brand="OZZO Books"
+                    data-price="399"
+                    data-mrp="599"
+                    data-rating="5"
+                    data-reviews="167">
+
+                    <div class="book-product-card">
+
+                        <div class="book-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=700&q=85"
+                                alt="The Alchemist"
+                                loading="lazy">
+
+                            <span class="product-badge">CLASSIC</span>
+
+                            <button
+                                class="wishlist"
+                                type="button"
+                                title="Add The Alchemist to wishlist"
+                                aria-label="Add The Alchemist to wishlist">
+
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <div class="product-main-row">
+
+                                <div class="product-title-area">
+                                    <span>FICTION</span>
+                                    <h3>The Alchemist</h3>
+                                </div>
+
+                                <button
+                                    class="add-cart"
+                                    type="button"
+                                    data-name="The Alchemist"
+                                    data-price="399"
+                                    data-mrp="599">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                            <div class="rating">
+                                <span>★★★★★</span>
+                                <small>(167)</small>
+                            </div>
+
+                            <div class="price">
+                                ₹399
+                                <del>₹599</del>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     BOOK 3
+                ================================================== -->
+
+                <div
+                    class="product-item"
+                    data-category="selfhelp"
+                    data-product-category="Books"
+                    data-subcategory="Self Help"
+                    data-name="Think Like a Monk"
+                    data-product-id="book-003"
+                    data-brand="OZZO Books"
+                    data-price="449"
+                    data-mrp="650"
+                    data-rating="5"
+                    data-reviews="118">
+
+                    <div class="book-product-card">
+
+                        <div class="book-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=85"
+                                alt="Think Like a Monk"
+                                loading="lazy">
+
+                            <button
+                                class="wishlist"
+                                type="button"
+                                title="Add Think Like a Monk to wishlist"
+                                aria-label="Add Think Like a Monk to wishlist">
+
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <div class="product-main-row">
+
+                                <div class="product-title-area">
+                                    <span>SELF HELP</span>
+                                    <h3>Think Like a Monk</h3>
+                                </div>
+
+                                <button
+                                    class="add-cart"
+                                    type="button"
+                                    data-name="Think Like a Monk"
+                                    data-price="449"
+                                    data-mrp="650">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                            <div class="rating">
+                                <span>★★★★★</span>
+                                <small>(118)</small>
+                            </div>
+
+                            <div class="price">
+                                ₹449
+                                <del>₹650</del>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     BOOK 4
+                ================================================== -->
+
+                <div
+                    class="product-item"
+                    data-category="fiction"
+                    data-product-category="Books"
+                    data-subcategory="Fiction"
+                    data-name="The Great Gatsby"
+                    data-product-id="book-004"
+                    data-brand="OZZO Books"
+                    data-price="349"
+                    data-mrp="499"
+                    data-rating="5"
+                    data-reviews="94">
+
+                    <div class="book-product-card">
+
+                        <div class="book-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1531901599143-df5010ab9438?auto=format&fit=crop&w=700&q=85"
+                                alt="The Great Gatsby"
+                                loading="lazy">
+
+                            <span class="product-badge">TOP PICK</span>
+
+                            <button
+                                class="wishlist"
+                                type="button"
+                                title="Add The Great Gatsby to wishlist"
+                                aria-label="Add The Great Gatsby to wishlist">
+
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <div class="product-main-row">
+
+                                <div class="product-title-area">
+                                    <span>FICTION</span>
+                                    <h3>The Great Gatsby</h3>
+                                </div>
+
+                                <button
+                                    class="add-cart"
+                                    type="button"
+                                    data-name="The Great Gatsby"
+                                    data-price="349"
+                                    data-mrp="499">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                            <div class="rating">
+                                <span>★★★★★</span>
+                                <small>(94)</small>
+                            </div>
+
+                            <div class="price">
+                                ₹349
+                                <del>₹499</del>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     BOOK 5
+                ================================================== -->
+
+                <div
+                    class="product-item"
+                    data-category="academic"
+                    data-product-category="Books"
+                    data-subcategory="Academic"
+                    data-name="Fundamentals of Mathematics"
+                    data-product-id="book-005"
+                    data-brand="OZZO Books"
+                    data-price="599"
+                    data-mrp="799"
+                    data-rating="5"
+                    data-reviews="72">
+
+                    <div class="book-product-card">
+
+                        <div class="book-image">
+
+                            <img
+                                src="../book.jpg"
+                                alt="Fundamentals of Mathematics"
+                                loading="lazy">
+
+                            <button
+                                class="wishlist"
+                                type="button"
+                                title="Add Fundamentals of Mathematics to wishlist"
+                                aria-label="Add Fundamentals of Mathematics to wishlist">
+
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <div class="product-main-row">
+
+                                <div class="product-title-area">
+                                    <span>ACADEMIC</span>
+                                    <h3>Fundamentals of Mathematics</h3>
+                                </div>
+
+                                <button
+                                    class="add-cart"
+                                    type="button"
+                                    data-name="Fundamentals of Mathematics"
+                                    data-price="599"
+                                    data-mrp="799">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                            <div class="rating">
+                                <span>★★★★★</span>
+                                <small>(72)</small>
+                            </div>
+
+                            <div class="price">
+                                ₹599
+                                <del>₹799</del>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     BOOK 6
+                ================================================== -->
+
+                <div
+                    class="product-item"
+                    data-category="fiction"
+                    data-product-category="Books"
+                    data-subcategory="Fiction"
+                    data-name="Pride and Prejudice"
+                    data-product-id="book-006"
+                    data-brand="OZZO Books"
+                    data-price="379"
+                    data-mrp="549"
+                    data-rating="5"
+                    data-reviews="86">
+
+                    <div class="book-product-card">
+
+                        <div class="book-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1495640388908-05fa85288e61?auto=format&fit=crop&w=700&q=85"
+                                alt="Pride and Prejudice"
+                                loading="lazy">
+
+                            <button
+                                class="wishlist"
+                                type="button"
+                                title="Add Pride and Prejudice to wishlist"
+                                aria-label="Add Pride and Prejudice to wishlist">
+
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <div class="product-main-row">
+
+                                <div class="product-title-area">
+                                    <span>FICTION</span>
+                                    <h3>Pride and Prejudice</h3>
+                                </div>
+
+                                <button
+                                    class="add-cart"
+                                    type="button"
+                                    data-name="Pride and Prejudice"
+                                    data-price="379"
+                                    data-mrp="549">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                            <div class="rating">
+                                <span>★★★★★</span>
+                                <small>(86)</small>
+                            </div>
+
+                            <div class="price">
+                                ₹379
+                                <del>₹549</del>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     BOOK 7
+                ================================================== -->
+
+                <div
+                    class="product-item"
+                    data-category="academic"
+                    data-product-category="Books"
+                    data-subcategory="Academic"
+                    data-name="Computer Science Essentials"
+                    data-product-id="book-007"
+                    data-brand="OZZO Books"
+                    data-price="699"
+                    data-mrp="899"
+                    data-rating="5"
+                    data-reviews="51">
+
+                    <div class="book-product-card">
+
+                        <div class="book-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=700&q=85"
+                                alt="Computer Science Essentials"
+                                loading="lazy">
+
+                            <span class="product-badge">NEW</span>
+
+                            <button
+                                class="wishlist"
+                                type="button"
+                                title="Add Computer Science Essentials to wishlist"
+                                aria-label="Add Computer Science Essentials to wishlist">
+
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <div class="product-main-row">
+
+                                <div class="product-title-area">
+                                    <span>ACADEMIC</span>
+                                    <h3>Computer Science Essentials</h3>
+                                </div>
+
+                                <button
+                                    class="add-cart"
+                                    type="button"
+                                    data-name="Computer Science Essentials"
+                                    data-price="699"
+                                    data-mrp="899">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                            <div class="rating">
+                                <span>★★★★★</span>
+                                <small>(51)</small>
+                            </div>
+
+                            <div class="price">
+                                ₹699
+                                <del>₹899</del>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     BOOK 8
+                ================================================== -->
+
+                <div
+                    class="product-item"
+                    data-category="selfhelp"
+                    data-product-category="Books"
+                    data-subcategory="Self Help"
+                    data-name="The Power of Now"
+                    data-product-id="book-008"
+                    data-brand="OZZO Books"
+                    data-price="425"
+                    data-mrp="599"
+                    data-rating="5"
+                    data-reviews="105">
+
+                    <div class="book-product-card">
+
+                        <div class="book-image">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1511108690759-009324a90311?auto=format&fit=crop&w=700&q=85"
+                                alt="The Power of Now"
+                                loading="lazy">
+
+                            <button
+                                class="wishlist"
+                                type="button"
+                                title="Add The Power of Now to wishlist"
+                                aria-label="Add The Power of Now to wishlist">
+
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <div class="product-main-row">
+
+                                <div class="product-title-area">
+                                    <span>SELF HELP</span>
+                                    <h3>The Power of Now</h3>
+                                </div>
+
+                                <button
+                                    class="add-cart"
+                                    type="button"
+                                    data-name="The Power of Now"
+                                    data-price="425"
+                                    data-mrp="599">
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                            <div class="rating">
+                                <span>★★★★★</span>
+                                <small>(105)</small>
+                            </div>
+
+                            <div class="price">
+                                ₹425
+                                <del>₹599</del>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="no-products" id="noProducts">
+                No books found.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         PROMOTION
+    ========================================================== -->
+
+    <section class="books-promo">
+
+        <div class="container-fluid">
+
+            <div class="books-promo-box">
+
+                <div class="promo-copy">
+
+                    <span>OZZO BOOK OFFER</span>
+
+                    <h2>
+                        Buy More.<br>
+                        Read More.
+                    </h2>
+
+                    <p>
+                        Pick your next favourite book and
+                        save more on your reading list.
+                    </p>
+
+                    <a href="#booksProducts">
+                        Shop Books →
                     </a>
 
-
-                    <a
-                        href="#"
-                        title="Instagram"
-                        aria-label="Instagram"
-                    >
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
+                </div>
 
 
-                    <a
-                        href="#"
-                        title="YouTube"
-                        aria-label="YouTube"
-                    >
-                        <i class="fa-brands fa-youtube"></i>
-                    </a>
+                <div class="promo-image">
 
-
-                    <a
-                        href="#"
-                        title="LinkedIn"
-                        aria-label="LinkedIn"
-                    >
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-
-
-                    <a
-                        href="#"
-                        title="Twitter"
-                        aria-label="Twitter"
-                    >
-                        <i class="fa-brands fa-twitter"></i>
-                    </a>
-
+                    <img
+                        src="../Books hero.png"
+                        alt="Books promotion">
 
                 </div>
 
             </div>
 
-
         </div>
 
-    </div>
+    </section>
 
 
-    <!-- FOOTER BOTTOM -->
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
 
-    <div class="footer-bottom">
+    <footer class="footer">
 
         <div class="container-fluid px-lg-5">
 
-            <div class="footer-bottom-inner">
+            <div class="footer-main">
 
-                <span>
-                    © 2025 OZZO. All rights reserved.
-                </span>
 
-                <span>
-                    Better Choices. A Brighter You.
-                </span>
+                <div class="footer-brand">
+
+                    <div class="footer-logo">
+                        OZZO
+                    </div>
+
+                    <div class="footer-categories">
+                        Fashion
+                        <span>•</span>
+                        Books
+                        <span>•</span>
+                        Stationery
+                        <span>•</span>
+                        Pads
+                    </div>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Quick Links</h4>
+
+                    <a href="/index.html">Home</a>
+                    <a href="/Careers/Careers.html">Careers</a>
+                    <a href="/About Us/About.html">About Us</a>
+                    <a href="/Faq/Faq.html">FAQs</a>
+                    <a href="/Contact/Contact.html">Contact</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Categories</h4>
+
+                    <a href="/Fashion/Fashion.html">Fashion</a>
+                    <a href="Books.html">Books</a>
+                    <a href="../Stationary/Stationary.html">Stationery</a>
+                    <a href="/Pads/Pads.html">Pads</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Services</h4>
+
+                    <a href="/Comming Soon.html">Groceries</a>
+                    <a href="/Comming Soon.html">Home Cleaning</a>
+                    <a href="/Comming Soon.html">Car Rentals</a>
+                    <a href="/Comming Soon.html">Computer Services</a>
+
+                </div>
+
+
+                <div class="footer-newsletter">
+
+                    <h4>Join Our Newsletter</h4>
+
+                    <p>
+                        Get updates on new arrivals and special offers.
+                    </p>
+
+                    <form id="newsletterForm">
+
+                        <div class="newsletter-input">
+
+                            <input
+                                type="email"
+                                id="newsletterEmail"
+                                placeholder="Enter your email address"
+                                required>
+
+                            <button
+                                type="submit"
+                                title="Subscribe"
+                                aria-label="Subscribe">
+                                →
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <div
+                        class="newsletter-message"
+                        id="newsletterMessage">
+                    </div>
+
+
+                    <div class="social-icons">
+
+                        <a href="#" title="Facebook" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" title="Instagram" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" title="YouTube" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a href="#" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="#" title="Twitter" aria-label="Twitter">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
 
-</footer>
+        <div class="footer-bottom">
 
+            <div class="container-fluid px-lg-5">
 
-<!-- =========================================================
-     BOOTSTRAP JS
-========================================================= -->
+                <div class="footer-bottom-inner">
 
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-></script>
+                    <span>© 2025 OZZO. All rights reserved.</span>
 
+                    <span>Better Choices. A Brighter You.</span>
 
-<!-- =========================================================
-     BOOKS JAVASCRIPT
-========================================================= -->
+                </div>
 
-<script>
+            </div>
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
+        </div>
+
+    </footer>
 
 
-        /* =====================================================
-           ELEMENTS
-        ====================================================== */
+    <!-- =========================================================
+         SCRIPTS
+    ========================================================== -->
 
-        const products =
-            document.querySelectorAll(
-                ".product-item"
-            );
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-
-        const filterButtons =
-            document.querySelectorAll(
-                ".filter-btn"
-            );
+    <!-- SHARED OZZO WISHLIST SCRIPT -->
+    <script src="../Wishlist.js"></script>
 
 
-        const categoryCards =
-            document.querySelectorAll(
-                ".book-category"
-            );
+    <!-- =========================================================
+         BOOKS JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* =====================================================
+               ELEMENTS
+            ===================================================== */
+
+            const products = document.querySelectorAll(".product-item");
+
+            const filterButtons = document.querySelectorAll(".filter-btn");
+
+            const categoryCards = document.querySelectorAll(".book-category");
+
+            const searchInput = document.getElementById("searchInput");
+
+            const noProducts = document.getElementById("noProducts");
+
+            const cartCount = document.getElementById("cartCount");
+
+            const cartButton = document.getElementById("headerCartButton");
+
+            const newsletterForm = document.getElementById("newsletterForm");
+
+            const newsletterMessage = document.getElementById("newsletterMessage");
 
 
-        const productGrid =
-            document.getElementById(
-                "productGrid"
-            );
+            /* =====================================================
+               CART STORAGE
+            ===================================================== */
 
+            let cart = [];
 
-        const searchInput =
-            document.getElementById(
-                "searchInput"
-            );
+            try {
 
+                cart = JSON.parse(localStorage.getItem("ozzoCart")) || [];
 
-        const noProducts =
-            document.getElementById(
-                "noProducts"
-            );
+                if (!Array.isArray(cart)) {
+                    cart = [];
+                }
 
+            } catch (error) {
 
-        const cartCount =
-            document.getElementById(
-                "cartCount"
-            );
-
-
-        const cartButton =
-            document.getElementById(
-                "headerCartButton"
-            );
-
-
-        const newsletterForm =
-            document.getElementById(
-                "newsletterForm"
-            );
-
-
-        const newsletterMessage =
-            document.getElementById(
-                "newsletterMessage"
-            );
-
-
-        /* =====================================================
-           CART
-        ====================================================== */
-
-        let cart = [];
-
-
-        try {
-
-            cart =
-                JSON.parse(
-                    localStorage.getItem(
-                        "ozzoCart"
-                    )
-                ) || [];
-
-
-            if (
-                !Array.isArray(
-                    cart
-                )
-            ) {
+                console.error("Unable to read OZZO cart:", error);
 
                 cart = [];
 
             }
 
-        }
-        catch (
-            error
-        ) {
 
-            console.error(
-                "Unable to read OZZO cart:",
-                error
-            );
+            /* =====================================================
+               UPDATE CART COUNT
+            ===================================================== */
 
-            cart = [];
+            function updateCartCount() {
 
-        }
+                if (!cartCount) return;
 
+                const total = cart.reduce(function (sum, item) {
 
-        /* =====================================================
-           UPDATE CART COUNT
-        ====================================================== */
+                    return sum + Number(item.quantity || 0);
 
-        function updateCartCount() {
+                }, 0);
 
-            if (!cartCount) {
-                return;
-            }
-
-
-            const total =
-                cart.reduce(
-                    function (
-                        sum,
-                        item
-                    ) {
-
-                        return (
-                            sum +
-                            Number(
-                                item.quantity || 0
-                            )
-                        );
-
-                    },
-                    0
-                );
-
-
-            cartCount.textContent =
-                total;
-
-        }
-
-
-        /* =====================================================
-           SAVE CART
-        ====================================================== */
-
-        function saveCart() {
-
-            try {
-
-                localStorage.setItem(
-                    "ozzoCart",
-                    JSON.stringify(
-                        cart
-                    )
-                );
-
-            }
-            catch (
-                error
-            ) {
-
-                console.error(
-                    "Unable to save OZZO cart:",
-                    error
-                );
+                cartCount.textContent = total;
 
             }
 
 
-            updateCartCount();
+            /* =====================================================
+               SAVE CART
+            ===================================================== */
 
-        }
+            function saveCart() {
 
+                try {
 
-        /* =====================================================
-           CART NAVIGATION
-        ====================================================== */
+                    localStorage.setItem("ozzoCart", JSON.stringify(cart));
 
-        if (cartButton) {
+                } catch (error) {
 
-            cartButton.addEventListener(
-                "click",
-                function () {
-
-                    window.location.href =
-                        "../Cart/Cart.html";
+                    console.error("Unable to save OZZO cart:", error);
 
                 }
-            );
 
-        }
+                updateCartCount();
 
+            }
 
-        /* =====================================================
-           ADD TO CART
-        ====================================================== */
 
-        document
-            .querySelectorAll(
-                ".add-cart"
-            )
-            .forEach(
-                function (
-                    button
-                ) {
+            /* =====================================================
+               CART NAVIGATION
+            ===================================================== */
 
-                    button.addEventListener(
-                        "click",
-                        function (
-                            event
-                        ) {
+            if (cartButton) {
 
-                            event.preventDefault();
+                cartButton.addEventListener("click", function (event) {
 
-                            event.stopPropagation();
+                    event.preventDefault();
 
+                    window.location.href = "../Cart/Cart.html";
 
-                            const productItem =
-                                button.closest(
-                                    ".product-item"
-                                );
+                });
 
+            }
 
-                            if (
-                                !productItem
-                            ) {
 
-                                return;
+            /* =====================================================
+               ADD TO CART
+            ===================================================== */
 
-                            }
+            document.querySelectorAll(".add-cart").forEach(function (button) {
 
+                button.addEventListener("click", function (event) {
 
-                            const productId =
-                                productItem.dataset.productId;
+                    event.preventDefault();
 
+                    event.stopPropagation();
 
-                            const productName =
-                                productItem.dataset.name;
 
+                    const productItem = button.closest(".product-item");
 
-                            const category =
-                                productItem.dataset.category ||
-                                "books";
+                    if (!productItem) return;
 
 
-                            const price =
-                                Number(
-                                    productItem.dataset.price ||
-                                    button.dataset.price ||
-                                    0
-                                );
+                    const productId = productItem.dataset.productId;
 
+                    const productName = productItem.dataset.name;
 
-                            const mrp =
-                                Number(
-                                    productItem.dataset.mrp ||
-                                    button.dataset.mrp ||
-                                    price
-                                );
+                    const category = productItem.dataset.category || "books";
 
-
-                            const imageElement =
-                                productItem.querySelector(
-                                    ".book-image img"
-                                );
-
-
-                            const image =
-                                imageElement
-                                    ? imageElement.getAttribute(
-                                        "src"
-                                    )
-                                    : "";
-
-
-                            const existingProduct =
-                                cart.find(
-                                    function (
-                                        item
-                                    ) {
-
-                                        return (
-                                            item.id ===
-                                            productId
-                                        );
-
-                                    }
-                                );
-
-
-                            if (
-                                existingProduct
-                            ) {
-
-                                existingProduct.quantity =
-                                    Number(
-                                        existingProduct.quantity ||
-                                        0
-                                    ) + 1;
-
-                            }
-                            else {
-
-                                cart.push({
-
-                                    id:
-                                        productId,
-
-                                    name:
-                                        productName,
-
-                                    price:
-                                        price,
-
-                                    mrp:
-                                        mrp,
-
-                                    image:
-                                        image,
-
-                                    category:
-                                        category,
-
-                                    subcategory:
-                                        category,
-
-                                    quantity:
-                                        1
-
-                                });
-
-                            }
-
-
-                            saveCart();
-
-
-                            const originalText =
-                                button.textContent.trim();
-
-
-                            button.textContent =
-                                "Added ✓";
-
-
-                            button.classList.add(
-                                "added"
-                            );
-
-
-                            setTimeout(
-                                function () {
-
-                                    button.textContent =
-                                        originalText;
-
-                                    button.classList.remove(
-                                        "added"
-                                    );
-
-                                },
-                                1200
-                            );
-
-
-                            if (
-                                cartCount
-                            ) {
-
-                                cartCount.style.transform =
-                                    "scale(1.35)";
-
-
-                                setTimeout(
-                                    function () {
-
-                                        cartCount.style.transform =
-                                            "scale(1)";
-
-                                    },
-                                    180
-                                );
-
-                            }
-
-                        }
+                    const price = Number(
+                        productItem.dataset.price ||
+                        button.dataset.price ||
+                        0
                     );
 
-                }
-            );
-
-
-        /* =====================================================
-           PRODUCT DETAILS
-           CLICK ANYWHERE ON PRODUCT CARD
-        ====================================================== */
-
-        products.forEach(
-            function (
-                product
-            ) {
-
-
-                const card =
-                    product.querySelector(
-                        ".book-product-card"
+                    const mrp = Number(
+                        productItem.dataset.mrp ||
+                        button.dataset.mrp ||
+                        price
                     );
 
 
-                if (
-                    !card
-                ) {
+                    const imageElement = productItem.querySelector(".book-image img");
 
-                    return;
+                    const image = imageElement
+                        ? imageElement.getAttribute("src")
+                        : "";
 
-                }
 
+                    const existingProduct = cart.find(function (item) {
 
-                card.addEventListener(
-                    "click",
-                    function (
-                        event
-                    ) {
+                        return item.id === productId;
 
+                    });
 
-                        /* =========================================
-                           DO NOT OPEN DETAILS FOR BUTTON CLICKS
-                        ========================================== */
 
-                        if (
-                            event.target.closest(
-                                ".add-cart"
-                            ) ||
-                            event.target.closest(
-                                ".wishlist"
-                            )
-                        ) {
+                    if (existingProduct) {
 
-                            return;
+                        existingProduct.quantity =
+                            Number(existingProduct.quantity || 0) + 1;
 
-                        }
+                    } else {
 
+                        cart.push({
 
-                        /* =========================================
-                           READ PRODUCT DATA
-                        ========================================== */
+                            id: productId,
 
-                        const productId =
-                            product.dataset.productId;
+                            name: productName,
 
+                            price: price,
 
-                        const productName =
-                            product.dataset.name;
+                            mrp: mrp,
 
+                            image: image,
 
-                        const productCategory =
-                            product.dataset.category ||
-                            "books";
+                            category: category,
 
+                            subcategory: category,
 
-                        const productBrand =
-                            product.dataset.brand ||
-                            "OZZO Books";
+                            quantity: 1
 
-
-                        const productPrice =
-                            Number(
-                                product.dataset.price ||
-                                0
-                            );
-
-
-                        const productMRP =
-                            Number(
-                                product.dataset.mrp ||
-                                productPrice
-                            );
-
-
-                        const productRating =
-                            Number(
-                                product.dataset.rating ||
-                                5
-                            );
-
-
-                        const productReviews =
-                            Number(
-                                product.dataset.reviews ||
-                                0
-                            );
-
-
-                        if (
-                            !productId ||
-                            !productName
-                        ) {
-
-                            console.error(
-                                "Book product information is missing."
-                            );
-
-                            return;
-
-                        }
-
-
-                        /* =========================================
-                           GET CURRENT BOOK IMAGE
-                        ========================================== */
-
-                        const imageElement =
-                            product.querySelector(
-                                ".book-image img"
-                            );
-
-
-                        let productImage =
-                            imageElement
-                                ? (
-                                    imageElement.currentSrc ||
-                                    imageElement.src ||
-                                    imageElement.getAttribute(
-                                        "src"
-                                    ) ||
-                                    ""
-                                )
-                                : "";
-
-
-                        /* =========================================
-                           CONVERT IMAGE TO FULL URL
-                        ========================================== */
-
-                        try {
-
-                            productImage =
-                                new URL(
-                                    productImage,
-                                    window.location.href
-                                ).href;
-
-                        }
-                        catch (
-                            error
-                        ) {
-
-                            console.warn(
-                                "Could not convert book image URL:",
-                                error
-                            );
-
-                        }
-
-
-                        /* =========================================
-                           GET SUBCATEGORY
-                        ========================================== */
-
-                        const categoryLabel =
-                            product.querySelector(
-                                ".product-title-area > span"
-                            );
-
-
-                        const subcategory =
-                            categoryLabel
-                                ? categoryLabel.textContent
-                                    .trim()
-                                    .replace(
-                                        /\s+/g,
-                                        " "
-                                    )
-                                : productCategory;
-
-
-                        /* =========================================
-                           COMPLETE SELECTED PRODUCT
-                        ========================================== */
-
-                        const selectedProduct = {
-
-                            id:
-                                productId,
-
-                            category:
-                                productCategory,
-
-                            subcategory:
-                                subcategory,
-
-                            name:
-                                productName,
-
-                            brand:
-                                productBrand,
-
-                            price:
-                                productPrice,
-
-                            mrp:
-                                productMRP,
-
-                            rating:
-                                productRating,
-
-                            reviews:
-                                productReviews,
-
-                            image:
-                                productImage
-
-                        };
-
-
-                        /* =========================================
-                           SAVE TO SESSION STORAGE
-                        ========================================== */
-
-                        try {
-
-                            sessionStorage.setItem(
-                                "ozzoSelectedProduct",
-                                JSON.stringify(
-                                    selectedProduct
-                                )
-                            );
-
-                        }
-                        catch (
-                            error
-                        ) {
-
-                            console.error(
-                                "Unable to save selected book:",
-                                error
-                            );
-
-                            return;
-
-                        }
-
-
-                        /* =========================================
-                           BUILD DETAILS PAGE URL
-                        ========================================== */
-
-                        const detailsURL =
-                            "../ProductDetails.html" +
-
-                            "?id=" +
-                            encodeURIComponent(
-                                productId
-                            ) +
-
-                            "&name=" +
-                            encodeURIComponent(
-                                productName
-                            ) +
-
-                            "&price=" +
-                            encodeURIComponent(
-                                productPrice
-                            ) +
-
-                            "&mrp=" +
-                            encodeURIComponent(
-                                productMRP
-                            ) +
-
-                            "&image=" +
-                            encodeURIComponent(
-                                productImage
-                            );
-
-
-                        /* =========================================
-                           OPEN PRODUCT DETAILS
-                        ========================================== */
-
-                        window.location.href =
-                            detailsURL;
+                        });
 
                     }
-                );
-
-            }
-        );
 
 
-        /* =====================================================
-           WISHLIST
-        ====================================================== */
-
-        document
-            .querySelectorAll(
-                ".wishlist"
-            )
-            .forEach(
-                function (
-                    button
-                ) {
-
-                    button.addEventListener(
-                        "click",
-                        function (
-                            event
-                        ) {
-
-                            event.preventDefault();
-
-                            event.stopPropagation();
+                    saveCart();
 
 
-                            this.classList.toggle(
-                                "active"
-                            );
+                    const originalText = button.textContent.trim();
+
+                    button.textContent = "Added ✓";
+
+                    button.classList.add("added");
 
 
-                            const icon =
-                                this.querySelector(
-                                    "i"
-                                );
+                    setTimeout(function () {
+
+                        button.textContent = originalText;
+
+                        button.classList.remove("added");
+
+                    }, 1200);
 
 
-                            if (
-                                !icon
-                            ) {
+                    if (cartCount) {
 
-                                return;
+                        cartCount.style.transform = "scale(1.35)";
 
-                            }
+                        setTimeout(function () {
 
+                            cartCount.style.transform = "scale(1)";
 
-                            const active =
-                                this.classList.contains(
-                                    "active"
-                                );
+                        }, 180);
 
+                    }
 
-                            icon.classList.toggle(
-                                "fa-solid",
-                                active
-                            );
+                });
+
+            });
 
 
-                            icon.classList.toggle(
-                                "fa-regular",
-                                !active
-                            );
+            /* =====================================================
+               PRODUCT DETAILS
+            ===================================================== */
 
-                        }
-                    );
+            products.forEach(function (product) {
 
-                }
-            );
+                const card = product.querySelector(".book-product-card");
 
-
-        /* =====================================================
-           FILTER PRODUCTS
-        ====================================================== */
-
-        function applyFilter(
-            filter
-        ) {
-
-            let visible =
-                0;
+                if (!card) return;
 
 
-            const searchValue =
-                searchInput
-                    ? searchInput.value
-                        .trim()
-                        .toLowerCase()
-                    : "";
+                card.addEventListener("click", function (event) {
 
-
-            products.forEach(
-                function (
-                    product
-                ) {
-
-
-                    const category =
-                        (
-                            product.dataset.category ||
-                            ""
-                        ).toLowerCase();
-
-
-                    const name =
-                        (
-                            product.dataset.name ||
-                            ""
-                        ).toLowerCase();
-
-
-                    const text =
-                        product.textContent
-                            .toLowerCase();
-
-
-                    const categoryMatch =
-                        filter === "all" ||
-                        category === filter;
-
-
-                    const searchMatch =
-                        !searchValue ||
-                        name.includes(
-                            searchValue
-                        ) ||
-                        text.includes(
-                            searchValue
-                        );
-
+                    /*
+                       Do not open product details when a button
+                       is clicked. Wishlist.js handles wishlist clicks.
+                    */
 
                     if (
-                        categoryMatch &&
-                        searchMatch
+                        event.target.closest(".add-cart") ||
+                        event.target.closest(".wishlist")
                     ) {
-
-                        product.style.display =
-                            "";
-
-                        visible++;
-
-                    }
-                    else {
-
-                        product.style.display =
-                            "none";
-
+                        return;
                     }
 
-                }
-            );
+
+                    const productId = product.dataset.productId;
+
+                    const productName = product.dataset.name;
+
+                    const productCategory = product.dataset.category || "books";
+
+                    const productBrand = product.dataset.brand || "OZZO Books";
+
+                    const productPrice = Number(product.dataset.price || 0);
+
+                    const productMRP = Number(
+                        product.dataset.mrp || productPrice
+                    );
+
+                    const productRating = Number(
+                        product.dataset.rating || 5
+                    );
+
+                    const productReviews = Number(
+                        product.dataset.reviews || 0
+                    );
 
 
-            if (
-                noProducts
-            ) {
+                    if (!productId || !productName) {
 
-                noProducts.style.display =
-                    visible === 0
-                        ? "block"
-                        : "none";
+                        console.error("Book product information is missing.");
 
-            }
-
-        }
-
-
-        /* =====================================================
-           FILTER BUTTONS
-        ====================================================== */
-
-        filterButtons.forEach(
-            function (
-                button
-            ) {
-
-                button.addEventListener(
-                    "click",
-                    function () {
-
-
-                        filterButtons.forEach(
-                            function (
-                                btn
-                            ) {
-
-                                btn.classList.remove(
-                                    "active"
-                                );
-
-                            }
-                        );
-
-
-                        button.classList.add(
-                            "active"
-                        );
-
-
-                        applyFilter(
-                            button.dataset.filter ||
-                            "all"
-                        );
+                        return;
 
                     }
-                );
-
-            }
-        );
 
 
-        /* =====================================================
-           CATEGORY CARDS
-        ====================================================== */
+                    const imageElement = product.querySelector(".book-image img");
 
-        categoryCards.forEach(
-            function (
-                category
-            ) {
 
-                category.addEventListener(
-                    "click",
-                    function (
-                        event
+                    let productImage = imageElement
+                        ? (
+                            imageElement.currentSrc ||
+                            imageElement.src ||
+                            imageElement.getAttribute("src") ||
+                            ""
+                        )
+                        : "";
+
+
+                    try {
+
+                        productImage = new URL(
+                            productImage,
+                            window.location.href
+                        ).href;
+
+                    } catch (error) {
+
+                        console.warn("Could not convert book image URL:", error);
+
+                    }
+
+
+                    const categoryLabel = product.querySelector(
+                        ".product-title-area > span"
+                    );
+
+
+                    const subcategory = categoryLabel
+                        ? categoryLabel.textContent.trim().replace(/\s+/g, " ")
+                        : productCategory;
+
+
+                    const selectedProduct = {
+
+                        id: productId,
+
+                        category: productCategory,
+
+                        subcategory: subcategory,
+
+                        name: productName,
+
+                        brand: productBrand,
+
+                        price: productPrice,
+
+                        mrp: productMRP,
+
+                        rating: productRating,
+
+                        reviews: productReviews,
+
+                        image: productImage
+
+                    };
+
+
+                    try {
+
+                        sessionStorage.setItem(
+                            "ozzoSelectedProduct",
+                            JSON.stringify(selectedProduct)
+                        );
+
+                    } catch (error) {
+
+                        console.error("Unable to save selected book:", error);
+
+                        return;
+
+                    }
+
+
+                    const detailsURL =
+                        "../ProductDetails.html" +
+                        "?id=" + encodeURIComponent(productId) +
+                        "&name=" + encodeURIComponent(productName) +
+                        "&price=" + encodeURIComponent(productPrice) +
+                        "&mrp=" + encodeURIComponent(productMRP) +
+                        "&image=" + encodeURIComponent(productImage);
+
+
+                    window.location.href = detailsURL;
+
+                });
+
+
+                /* Keyboard support for the product card */
+
+                card.addEventListener("keydown", function (event) {
+
+                    if (
+                        event.target === card &&
+                        (event.key === "Enter" || event.key === " ")
                     ) {
 
                         event.preventDefault();
 
-
-                        const filter =
-                            category.dataset.filter ||
-                            "all";
-
-
-                        const filterButton =
-                            document.querySelector(
-                                '.filter-btn[data-filter="' +
-                                filter +
-                                '"]'
-                            );
-
-
-                        if (
-                            filterButton
-                        ) {
-
-                            filterButton.click();
-
-                        }
-
-
-                        const productSection =
-                            document.getElementById(
-                                "booksProducts"
-                            );
-
-
-                        if (
-                            productSection
-                        ) {
-
-                            productSection.scrollIntoView({
-
-                                behavior:
-                                    "smooth",
-
-                                block:
-                                    "start"
-
-                            });
-
-                        }
+                        card.click();
 
                     }
-                );
 
-            }
-        );
+                });
 
-
-        /* =====================================================
-           SEARCH
-        ====================================================== */
-
-        if (
-            searchInput
-        ) {
-
-            searchInput.addEventListener(
-                "input",
-                function () {
-
-                    const query =
-                        this.value
-                            .trim()
-                            .toLowerCase();
+            });
 
 
-                    let visible =
-                        0;
+            /* =====================================================
+               FILTER PRODUCTS
+            ===================================================== */
+
+            function applyFilter(filter) {
+
+                let visible = 0;
+
+                const searchValue = searchInput
+                    ? searchInput.value.trim().toLowerCase()
+                    : "";
 
 
-                    products.forEach(
-                        function (
-                            product
-                        ) {
+                products.forEach(function (product) {
 
-                            const name =
-                                (
-                                    product.dataset.name ||
-                                    ""
-                                ).toLowerCase();
+                    const category = (
+                        product.dataset.category || ""
+                    ).toLowerCase();
 
+                    const name = (
+                        product.dataset.name || ""
+                    ).toLowerCase();
 
-                            const category =
-                                (
-                                    product.dataset.category ||
-                                    ""
-                                ).toLowerCase();
+                    const text = product.textContent.toLowerCase();
 
 
-                            const info =
-                                product
-                                    .querySelector(
-                                        ".product-info"
-                                    )
-                                    ?.textContent
-                                    .toLowerCase() ||
-                                "";
+                    const categoryMatch =
+                        filter === "all" || category === filter;
+
+                    const searchMatch =
+                        !searchValue ||
+                        name.includes(searchValue) ||
+                        text.includes(searchValue);
 
 
-                            const match =
-                                !query ||
-                                name.includes(
-                                    query
-                                ) ||
-                                category.includes(
-                                    query
-                                ) ||
-                                info.includes(
-                                    query
-                                );
+                    const match = categoryMatch && searchMatch;
 
 
-                            if (
-                                match
-                            ) {
+                    product.style.display = match ? "" : "none";
 
-                                product.style.display =
-                                    "";
-
-                                visible++;
-
-                            }
-                            else {
-
-                                product.style.display =
-                                    "none";
-
-                            }
-
-                        }
-                    );
-
-
-                    if (
-                        noProducts
-                    ) {
-
-                        noProducts.style.display =
-                            visible === 0
-                                ? "block"
-                                : "none";
-
+                    if (match) {
+                        visible++;
                     }
+
+                });
+
+
+                if (noProducts) {
+
+                    noProducts.style.display =
+                        visible === 0 ? "block" : "none";
 
                 }
-            );
 
-        }
+            }
 
 
-        /* =====================================================
-           NEWSLETTER
-        ====================================================== */
+            /* =====================================================
+               FILTER BUTTONS
+            ===================================================== */
 
-        if (
-            newsletterForm
-        ) {
+            filterButtons.forEach(function (button) {
 
-            newsletterForm.addEventListener(
-                "submit",
-                function (
-                    event
-                ) {
+                button.addEventListener("click", function () {
+
+                    filterButtons.forEach(function (btn) {
+
+                        btn.classList.remove("active");
+
+                    });
+
+
+                    button.classList.add("active");
+
+                    applyFilter(button.dataset.filter || "all");
+
+                });
+
+            });
+
+
+            /* =====================================================
+               CATEGORY CARDS
+            ===================================================== */
+
+            categoryCards.forEach(function (category) {
+
+                category.addEventListener("click", function (event) {
 
                     event.preventDefault();
 
+                    const filter = category.dataset.filter || "all";
 
-                    if (
-                        newsletterMessage
-                    ) {
+                    const filterButton = document.querySelector(
+                        '.filter-btn[data-filter="' + filter + '"]'
+                    );
+
+
+                    if (filterButton) {
+
+                        filterButton.click();
+
+                    }
+
+
+                    document.getElementById("booksProducts")?.scrollIntoView({
+
+                        behavior: "smooth",
+
+                        block: "start"
+
+                    });
+
+                });
+
+            });
+
+
+            /* =====================================================
+               SEARCH
+            ===================================================== */
+
+            if (searchInput) {
+
+                searchInput.addEventListener("input", function () {
+
+                    const activeButton = document.querySelector(
+                        ".filter-btn.active"
+                    );
+
+                    applyFilter(
+                        activeButton
+                            ? activeButton.dataset.filter
+                            : "all"
+                    );
+
+                });
+
+            }
+
+
+            /* =====================================================
+               NEWSLETTER
+            ===================================================== */
+
+            if (newsletterForm) {
+
+                newsletterForm.addEventListener("submit", function (event) {
+
+                    event.preventDefault();
+
+                    if (newsletterMessage) {
 
                         newsletterMessage.textContent =
                             "Thanks for subscribing!";
 
                     }
 
-
                     newsletterForm.reset();
 
-                }
-            );
-
-        }
-
-
-        /* =====================================================
-           STORAGE SYNC
-        ====================================================== */
-
-        window.addEventListener(
-            "storage",
-            function (
-                event
-            ) {
-
-                if (
-                    event.key ===
-                    "ozzoCart"
-                ) {
-
-                    try {
-
-                        cart =
-                            JSON.parse(
-                                event.newValue
-                            ) || [];
-
-
-                        if (
-                            !Array.isArray(
-                                cart
-                            )
-                        ) {
-
-                            cart = [];
-
-                        }
-
-                    }
-                    catch (
-                        error
-                    ) {
-
-                        cart = [];
-
-                    }
-
-
-                    updateCartCount();
-
-                }
+                });
 
             }
-        );
 
 
-        /* =====================================================
-           INITIALIZE
-        ====================================================== */
+            /* =====================================================
+               CART STORAGE SYNC
+            ===================================================== */
 
-        updateCartCount();
+            window.addEventListener("storage", function (event) {
 
-        applyFilter(
-            "all"
-        );
+                if (event.key !== "ozzoCart") return;
 
-    }
-);
 
-</script>
+                try {
 
+                    cart = JSON.parse(event.newValue) || [];
+
+                    if (!Array.isArray(cart)) {
+                        cart = [];
+                    }
+
+                } catch (error) {
+
+                    cart = [];
+
+                }
+
+
+                updateCartCount();
+
+            });
+
+
+            /* =====================================================
+               INITIALIZE
+            ===================================================== */
+
+            updateCartCount();
+
+            applyFilter("all");
+
+        });
+
+    </script>
 
 </body>
 

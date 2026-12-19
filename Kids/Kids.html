@@ -172,7 +172,7 @@
 
                     <a
                         class="header-icon wishlist-button"
-                        href="../Wishlist/Wishlist.html"
+                        href="/Wishlist.html"
                         title="Wishlist"
                         aria-label="Wishlist"
                     >
@@ -669,7 +669,7 @@
 <!-- ==================== BOOTSTRAP JAVASCRIPT ==================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+<script src="../wishlist.js"></script>
 
 <!-- ==================== KIDS DRESSES JAVASCRIPT ==================== -->
 
@@ -996,16 +996,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
             return `
                 <article
-                    class="product-item"
-                    data-product-id="${escapeHTML(id)}"
-                    data-name="${escapeHTML(name)}"
-                    data-subcategory="${escapeHTML(category)}"
-                    data-price="${price}"
-                    data-mrp="${mrp}"
-                    data-rating="${rating}"
-                    data-reviews="${reviews}"
-                    data-brand="OZZO Kids"
-                >
+    class="product-item"
+    data-product-id="${escapeHTML(id)}"
+    data-name="${escapeHTML(name)}"
+    data-category="fashion"
+    data-subcategory="${escapeHTML(category)}"
+    data-price="${price}"
+    data-mrp="${mrp}"
+    data-rating="${rating}"
+    data-reviews="${reviews}"
+    data-brand="OZZO Kids"
+>
 
                     <div class="fashion-product-card">
 
@@ -1291,28 +1292,18 @@ document.addEventListener("DOMContentLoaded", function () {
     productGrid.addEventListener("click", function (event) {
 
 
-        /* WISHLIST */
+       // WISHLIST — handled by shared Wishlist.js
+const wishlistButton = event.target.closest(".wishlist");
 
-        const wishlistButton = event.target.closest(".wishlist");
+if (wishlistButton) {
+    event.preventDefault();
 
-        if (wishlistButton) {
+    // Do not stop propagation.
+    // Do not toggle the heart locally.
+    // Shared Wishlist.js handles saving and heart updates.
 
-            event.preventDefault();
-            event.stopPropagation();
-
-            wishlistButton.classList.toggle("active");
-
-            const icon = wishlistButton.querySelector("i");
-
-            const isActive =
-                wishlistButton.classList.contains("active");
-
-            icon.classList.toggle("fa-solid", isActive);
-            icon.classList.toggle("fa-regular", !isActive);
-
-            return;
-
-        }
+    return;
+}
 
 
         /* ADD TO CART */

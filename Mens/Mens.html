@@ -137,7 +137,7 @@
                     </div>
 
                     <a class="header-icon wishlist-button"
-                       href="../Wishlist/Wishlist.html"
+                       href="/Wishlist.html"
                        title="Wishlist"
                        aria-label="Wishlist">
                         <i class="fa-regular fa-heart"></i>
@@ -828,7 +828,7 @@
     </div>
 
 </footer>
-
+<script src="../Wishlist.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -2430,10 +2430,15 @@ console.log(
                     return `
 
                     <article
-                        class="product-item"
-                        data-product-id="${escapeHTML(id)}"
-                        data-name="${escapeHTML(name)}"
-                        data-subcategory="${escapeHTML(category)}"
+                      class="product-item"
+                     data-product-id="${escapeHTML(id)}"
+                     data-name="${escapeHTML(name)}"
+                     data-subcategory="${escapeHTML(category)}"
+                     data-price="${price}"
+                     data-mrp="${mrp}"
+                      data-rating="${rating}"
+                      data-reviews="${reviews}"
+                     data-brand="OZZO Fashion"
                     >
 
                         <div class="fashion-product-card">
@@ -2841,24 +2846,18 @@ console.log(
 
 productGrid.addEventListener("click", function (event) {
 
-    // WISHLIST
-    const wishlist = event.target.closest(".wishlist");
+    // WISHLIST — handled by shared Wishlist.js
+const wishlistButton = event.target.closest(".wishlist");
 
-    if (wishlist) {
+if (wishlistButton) {
+    event.preventDefault();
 
-        event.preventDefault();
-        event.stopPropagation();
+    // Do not stop propagation.
+    // Do not toggle the heart here.
+    // Wishlist.js handles saving and heart updates.
 
-        wishlist.classList.toggle("active");
-
-        const icon = wishlist.querySelector("i");
-        const active = wishlist.classList.contains("active");
-
-        icon.classList.toggle("fa-solid", active);
-        icon.classList.toggle("fa-regular", !active);
-
-        return;
-    }
+    return;
+}
 
 
     // ADD TO CART
